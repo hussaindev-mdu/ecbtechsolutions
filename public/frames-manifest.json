@@ -1,0 +1,48 @@
+{
+  "pcb": {
+    "count": 94,
+    "fps": 24,
+    "pattern": "/frames/pcb/{size}/frame-{index:04}.webp",
+    "sizes": {
+      "desktop": {
+        "width": 1600,
+        "height": 900,
+        "quality": 80
+      },
+      "mobile": {
+        "width": 800,
+        "height": 450,
+        "quality": 80
+      }
+    },
+    "finished": "/finished.webp"
+  },
+  "line": {
+    "count": 360,
+    "fps": 12,
+    "note": "every other frame of the 720-frame / 30s source",
+    "pattern": "/frames/line/{size}/frame-{index:04}.webp",
+    "sizes": {
+      "desktop": {
+        "width": 1280,
+        "height": 720,
+        "quality": 75
+      },
+      "mobile": {
+        "width": 720,
+        "height": 405,
+        "quality": 75
+      }
+    },
+    "exploded": {
+      "desktop": "/line-exploded.webp",
+      "mobile": "/line-exploded-mobile.webp",
+      "width": 1600,
+      "height": 901
+    }
+  },
+  "watermark": {
+    "note": "Sparkle watermark removed from every frame by inpainting (2026-11-28). No canvas crop needed."
+  },
+  "background": "#020914"
+}

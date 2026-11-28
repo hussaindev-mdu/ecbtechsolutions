@@ -1,0 +1,38 @@
+import manifest from "@/public/frames-manifest.json";
+
+/** Frame data is read from /public/frames-manifest.json at build time. Never hard-code counts. */
+export type SequenceName = "pcb" | "line";
+export type FrameSize = "desktop" | "mobile";
+
+export interface SequenceInfo {
+  count: number;
+  width: number;
+  height: number;
+  urls: string[];
+}
+
+function formatPattern(pattern: string, size: FrameSize, index: number) {
+  return pattern
+    .replace("{size}", size)
+    .replace(/\{index:(\d+)\}/, (_, pad: string) => String(index).padStart(Number(pad), "0"))
+    .replace("{index}", String(index));
+}
+
+export function getSequence(name: SequenceName, size: FrameSize): SequenceInfo {
+  const seq = manifest[name];
+  const dims = seq.sizes[size];
+  const urls = Array.from({ length: seq.count }, (_, i) => formatPattern(seq.pattern, size, i + 1));
+  return { count: seq.count, width: dims.width, height: dims.height, urls };
+}
+
+export function firstFrame(name: SequenceName, size: FrameSize) {
+  return formatPattern(manifest[name].pattern, size, 1);
+}
+
+export function frameCount(name: SequenceName) {
+  return manifest[name].count;
+}
+
+export const finishedImage = manifest.pcb.finished;
+export const explodedImage = manifest.line.exploded;
+export const pageBackground = manifest.background;

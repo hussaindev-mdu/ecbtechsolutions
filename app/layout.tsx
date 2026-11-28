@@ -1,0 +1,93 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Footer } from "@/components/ui/Footer";
+import { FloatingUiProvider } from "@/components/ui/FloatingUi";
+import { Nav } from "@/components/ui/Nav";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { pageBackground } from "@/lib/frames";
+import { siteConfig } from "@/lib/site-config";
+import "./globals.css";
+
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "EMS Solutions India | PCB Assembly, Electronic Components & ESD Products in Coimbatore",
+    template: "%s",
+  },
+  description:
+    "PCB assembly in Coimbatore: SMT assembly from prototypes to production, electronic components wholesale and ESD products from one partner. EMS Solutions India, Tamil Nadu.",
+  applicationName: siteConfig.name,
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.name,
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: pageBackground,
+  colorScheme: "dark",
+};
+
+function LocalBusinessJsonLd() {
+  const { address, geo } = siteConfig;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${siteConfig.url}/#business`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    telephone: siteConfig.phone.tel,
+    email: siteConfig.email,
+    image: `${siteConfig.url}/opengraph-image`,
+    description:
+      "Electronics manufacturing services (SMT PCB assembly), electronic components wholesale and ESD products in Coimbatore, Tamil Nadu.",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: address.street,
+      addressLocality: address.locality,
+      addressRegion: address.region,
+      postalCode: address.postalCode,
+      addressCountry: address.country,
+    },
+    geo: { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng },
+    areaServed: "IN",
+    sameAs: Object.values(siteConfig.social).filter(Boolean),
+    makesOffer: siteConfig.businesses.map((b) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: b.full },
+    })),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+    >
+      <body className="min-h-svh">
+        <FloatingUiProvider>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+          <WhatsAppButton />
+        </FloatingUiProvider>
+        <LocalBusinessJsonLd />
+      </body>
+    </html>
+  );
+}
