@@ -1,8 +1,10 @@
 /**
  * Progressive frame loader for scroll-driven image sequences.
  *
- * - Fetches every frame as a compressed Blob (cheap: ~10 MB total), nearest to
- *   the current position first, biased in the scroll direction.
+ * - Fetches every frame as a compressed Blob: first the frames right around the current
+ *   position, then the whole sequence coarse-to-fine (every 32nd frame, then 16th, 8th, …),
+ *   so a fast scroll or a jump anywhere always has a nearby frame to show instead of stalling
+ *   on slow connections.
  * - Decodes with createImageBitmap (off the main thread) only a window of frames
  *   around the current position, sized to a memory budget, and closes the rest.
  *   Decoded 1600×900 frames are ~5.8 MB each, so decoding all of them would cost
@@ -23,7 +25,9 @@ export class FrameStore {
   private destroyed = false;
   private fetchedCount = 0;
 
-  static FETCH_CONCURRENCY = 6;
+  static FETCH_CONCURRENCY = 8;
+  /** Frames this close (ahead) to the current position are fetched before anything else. */
+  static NEAR = 12;
   static DECODE_CONCURRENCY = 3;
 
   constructor(
@@ -114,12 +118,26 @@ export class FrameStore {
     }
   }
 
-  private pickBest(pred: (i: number) => boolean) {
+  /** Fetch priority: nearby frames first, then coarse-to-fine across the whole sequence. */
+  private fetchScore(i: number) {
+    const d = this.score(i);
+    if (d <= FrameStore.NEAR) return d;
+    let level = 5;
+    for (const [n, l] of [[32, 0], [16, 1], [8, 2], [4, 3], [2, 4]] as const) {
+      if (i % n === 0) {
+        level = l;
+        break;
+      }
+    }
+    return 1000 * (level + 1) + d;
+  }
+
+  private pickBest(pred: (i: number) => boolean, scoreFn: (i: number) => number = (i) => this.score(i)) {
     let best = -1;
     let bestScore = Infinity;
     for (let i = 0; i < this.urls.length; i++) {
       if (!pred(i)) continue;
-      const s = this.score(i);
+      const s = scoreFn(i);
       if (s < bestScore) {
         bestScore = s;
         best = i;
@@ -139,8 +157,13 @@ export class FrameStore {
       this.decode(i);
     }
 
-    while (this.fetching.size < FrameStore.FETCH_CONCURRENCY) {
-      const i = this.pickBest((j) => this.blobs[j] === null && !this.fetching.has(j) && this.attempts[j] < 3);
+    // The first frame downloads alone so it is not slowed down by the rest on slow connections.
+    const limit = this.fetchedCount === 0 ? 1 : FrameStore.FETCH_CONCURRENCY;
+    while (this.fetching.size < limit) {
+      const i = this.pickBest(
+        (j) => this.blobs[j] === null && !this.fetching.has(j) && this.attempts[j] < 3,
+        (j) => this.fetchScore(j),
+      );
       if (i < 0) break;
       this.fetchFrame(i);
     }

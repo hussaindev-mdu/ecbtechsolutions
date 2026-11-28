@@ -149,11 +149,13 @@ export function ScrollSequence({
     const last = info.count - 1;
     let lastDir = 1;
     let readyFlag = false;
+    let shownIndex = -1;
 
     // Always draw one whole frame (never a blend of two), so every frame is shown at full sharpness.
     const draw = (cur: number, fa: number) => {
       const base = store.nearest(Math.round(cur));
       if (!base) return false;
+      shownIndex = base.index;
       const r = coverRect();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.save();
@@ -198,7 +200,7 @@ export function ScrollSequence({
         }
       }
       if (debugRef.current) {
-        debugRef.current.textContent = `progress ${p.toFixed(3)} · frame ${Math.round(current) + 1}/${info.count} · loaded ${Math.round(store.loadedFraction * 100)}%`;
+        debugRef.current.textContent = `progress ${p.toFixed(3)} · frame ${Math.round(current) + 1}/${info.count} · shown ${shownIndex + 1} · loaded ${Math.round(store.loadedFraction * 100)}%`;
       }
     };
 

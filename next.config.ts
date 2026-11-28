@@ -22,11 +22,11 @@ const nextConfig: NextConfig = {
     : {
         async headers() {
           // Frames and stills are final assets. Cache them hard so scrubbing back and
-          // forth never re-requests a frame. Frame folders are versioned (/frames-v2/...):
+          // forth never re-requests a frame. Frame folders are versioned (/frames-v3/...):
           // whenever frames change, use a new folder name and update the manifest so no browser shows stale frames.
           const longCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
           return [
-            { source: "/frames-v2/:path*", headers: longCache },
+            { source: "/frames-v3/:path*", headers: longCache },
             { source: "/finished.png", headers: longCache },
             { source: "/line-exploded.png", headers: longCache },
           ];

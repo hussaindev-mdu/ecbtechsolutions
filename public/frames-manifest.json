@@ -2,33 +2,33 @@
   "pcb": {
     "count": 94,
     "fps": 24,
-    "note": "Watermark removed (only the 16px JPEG tiles under the sparkle were replaced). Folder is versioned: rename it (frames-v3, ...) whenever frames change, to bust caches.",
-    "pattern": "/frames-v2/pcb/frame-{index:04}.jpg",
+    "note": "WebP from the cleaned master JPGs (frames-master/). Desktop: source resolution, q92. Mobile: 960px, q88. Folder is versioned for cache busting.",
+    "pattern": "/frames-v3/pcb/{size}/frame-{index:04}.webp",
     "sizes": {
       "desktop": {
         "width": 1920,
         "height": 1080
       },
       "mobile": {
-        "width": 1920,
-        "height": 1080
+        "width": 960,
+        "height": 540
       }
     },
     "finished": "/finished.png"
   },
   "line": {
-    "count": 720,
-    "fps": 24,
-    "note": "All 720 frames. Watermark removed (only the 16px JPEG tiles under the sparkle were replaced). Folder is versioned for cache busting.",
-    "pattern": "/frames-v2/line/frame-{index:04}.jpg",
+    "count": 360,
+    "fps": 12,
+    "note": "Every other frame of the 720 master JPGs (frames-master/), WebP. Desktop: source resolution, q92. Mobile: 960px, q88. Folder is versioned for cache busting.",
+    "pattern": "/frames-v3/line/{size}/frame-{index:04}.webp",
     "sizes": {
       "desktop": {
         "width": 1280,
         "height": 720
       },
       "mobile": {
-        "width": 1280,
-        "height": 720
+        "width": 960,
+        "height": 540
       }
     },
     "exploded": {

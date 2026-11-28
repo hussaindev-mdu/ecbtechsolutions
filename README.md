@@ -38,7 +38,7 @@ lib/
   frames.ts                Reads public/frames-manifest.json
   contact-schema.ts        Shared zod schema (client + server)
 public/
-  frames-v2/{pcb,line}/frame-XXXX.jpg  Master frames (watermark removed), served by the site
+  frames-v3/{pcb,line}/{desktop,mobile}/frame-XXXX.webp  Frames served by the site (WebP)
   frames-manifest.json     Frame counts, filename patterns, sizes (source of truth)
   finished.png, line-exploded.png   Original stills, unmodified
 assets/og/                 Base photos for the generated Open Graph images
@@ -108,7 +108,7 @@ If `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing, the form shows a friendly 
 4. Deploy. Then add your domain under **Settings → Domains**, and set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
 5. In Resend, verify the sending domain (DNS records) and set `CONTACT_FROM_EMAIL` to an address on it.
 
-Frames are served with a 30-day cache header (`next.config.ts`). Frame folders are versioned (`/frames-v2/`). Whenever frame files change, copy them to a new folder (`/frames-v3/`), update the manifest `pattern`s and the `/frames-v2/:path*` header rule in `next.config.ts`, so no visitor (or dev browser) keeps showing stale cached frames.
+Frames are served with a 30-day cache header (`next.config.ts`). Frame folders are versioned (`/frames-v3/`). Whenever frame files change, copy them to a new folder (`/frames-v4/`), update the manifest `pattern`s and the `/frames-v3/:path*` header rule in `next.config.ts`, so no visitor (or dev browser) keeps showing stale cached frames.
 
 ## Deploying to GitHub Pages
 
@@ -126,10 +126,10 @@ How it works:
 - **No server on GitHub Pages:** the `/api/contact` route is left out of this build (it is moved aside during the build and restored afterwards). Set `NEXT_PUBLIC_CONTACT_ENDPOINT` to a form service URL (e.g. Formspree `https://formspree.io/f/xxxxxxx`) before deploying, or the form shows its error message with the WhatsApp link. File attachments need a paid plan on most form services.
 - Headers (long frame caching) and the `/process` redirect only apply on Vercel/Node hosting.
 - Custom domain: `PAGES_BASE_PATH= PAGES_CNAME=www.yourdomain.in NEXT_PUBLIC_SITE_URL=https://www.yourdomain.in npm run deploy`.
-- The export is about 150 MB because the frames are full-quality JPGs (within GitHub Pages' 1 GB limit).
+- The export is about 80 MB, mostly frames (well within GitHub Pages' 1 GB limit).
 
 ## Assets notes
 
 - The page background `#020914` is sampled from the border of PCB frame 1, so the sequences have no visible edges. It is also stored in the manifest as `background`.
-- Download weight: the original frames total about 33 MB (PCB) and 86 MB (line). They load progressively, nearest frames first, but this is heavy on mobile data. Compressed WebP versions are kept locally in `source-frames/webp-compressed/` if you ever want a lighter mobile set.
+- Frames: the site serves WebP made from the cleaned master JPGs in `frames-master/frames-v2/` (not deployed; kept as the full-quality fallback). Desktop is source resolution at q92 (PCB 23.7 MB, line 25.9 MB), mobile is 960px at q88 (7.1 MB / 13.6 MB); the line uses every other frame (360). Frames load nearby-first, then coarse-to-fine across the whole sequence so fast scrolling never stalls.
 - The frames are used as exported, including the small sparkle mark in the bottom-right corner. Full-size originals are in `source-frames/` (local only).
