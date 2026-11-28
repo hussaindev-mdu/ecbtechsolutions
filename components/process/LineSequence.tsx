@@ -31,44 +31,60 @@ function Caption({ step, progress }: { step: ProcessStep; progress: MotionValue<
   );
 }
 
+type StepStatus = "done" | "active" | "upcoming";
+
 function StepperItem({
   step,
   progress,
-  active,
+  status,
   onSelect,
 }: {
   step: ProcessStep;
   progress: MotionValue<number>;
-  active: boolean;
+  status: StepStatus;
   onSelect: () => void;
 }) {
   const fill = useTransform(progress, [step.start, step.end], [0, 1], { clamp: true });
+  const active = status === "active";
+  const done = status === "done";
   return (
-    <li className="relative flex-1">
+    <li className="min-w-0 flex-1">
       <button
         type="button"
         onClick={onSelect}
         aria-current={active ? "step" : undefined}
-        aria-label={`Step ${step.step}: ${step.title}`}
-        className="group flex h-full w-full items-center justify-center gap-3 px-2 text-left md:justify-start md:px-4"
+        aria-label={`Step ${step.step}: ${step.title}${done ? " (completed)" : ""}`}
+        className="group flex h-full w-full flex-col justify-center gap-2.5 rounded-[2px] text-left focus-visible:outline-offset-[-2px] md:gap-3"
       >
-        <span className="absolute inset-x-0 top-0 h-px bg-hairline-strong" aria-hidden />
-        <motion.span
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-px origin-left bg-accent"
-          style={{ scaleX: fill }}
-        />
-        <span
-          className={`font-mono text-xs transition-colors duration-500 ${active ? "text-accent" : "text-muted group-hover:text-ink"}`}
-        >
-          {step.step}
+        {/* Track with node */}
+        <span aria-hidden className="relative block h-[2px] w-full rounded-full bg-white/10">
+          <motion.span className="absolute inset-0 origin-left rounded-full bg-accent" style={{ scaleX: fill }} />
+          <span
+            className={`absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border transition-[background-color,border-color,box-shadow] duration-500 ease-precise ${
+              active
+                ? "border-accent bg-accent shadow-[0_0_0_4px_rgba(47,139,255,0.22)]"
+                : done
+                  ? "border-accent bg-accent"
+                  : "border-white/25 bg-bg group-hover:border-white/60"
+            }`}
+          />
         </span>
-        <span
-          className={`hidden truncate text-[0.8125rem] transition-colors duration-500 md:block ${
-            active ? "text-white" : "text-body group-hover:text-ink"
-          }`}
-        >
-          {step.title}
+        {/* Label */}
+        <span className="flex min-w-0 items-baseline justify-center gap-2.5 md:justify-start">
+          <span
+            className={`font-mono text-[0.6875rem] tracking-[0.08em] transition-colors duration-500 ${
+              active ? "text-accent" : done ? "text-body" : "text-muted group-hover:text-body"
+            }`}
+          >
+            {step.step}
+          </span>
+          <span
+            className={`hidden truncate text-[0.8125rem] transition-colors duration-500 md:block ${
+              active ? "font-medium text-white" : done ? "text-body group-hover:text-ink" : "text-muted group-hover:text-ink"
+            }`}
+          >
+            {step.title}
+          </span>
         </span>
       </button>
     </li>
@@ -78,7 +94,7 @@ function StepperItem({
 function Stepper() {
   const progress = useSequenceProgress();
   const ref = useRef<HTMLElement>(null);
-  const [active, setActive] = useState<string | null>(null);
+  const [state, setState] = useState({ active: -1, done: 0 });
   const inView = useInView(ref, { amount: 0.5 });
   const { setWhatsappLift } = useFloatingUi();
 
@@ -89,8 +105,9 @@ function Stepper() {
   useEffect(() => () => setWhatsappLift(0), [setWhatsappLift]);
 
   const update = (p: number) => {
-    const s = stepperSteps.find((st) => p >= st.start && p < st.end);
-    setActive(s?.id ?? null);
+    const active = stepperSteps.findIndex((st) => p >= st.start && p < st.end);
+    const done = stepperSteps.filter((st) => p >= st.end).length;
+    setState((prev) => (prev.active === active && prev.done === done ? prev : { active, done }));
   };
   useMotionValueEvent(progress, "change", update);
   useEffect(() => update(progress.get()), [progress]);
@@ -105,17 +122,35 @@ function Stepper() {
     window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
   };
 
+  const total = stepperSteps.length;
+  const shown = state.active >= 0 ? state.active + 1 : Math.min(state.done, total);
+
   return (
     <nav
       ref={ref}
       aria-label="SMT process stages"
-      className="pointer-events-auto absolute inset-x-0 bottom-0 h-14 border-t border-hairline bg-bg md:h-[76px]"
+      className="pointer-events-auto absolute inset-x-0 bottom-0 h-14 bg-bg md:h-[76px]"
     >
-      <ol className="container-x flex h-full">
-        {stepperSteps.map((s) => (
-          <StepperItem key={s.id} step={s} progress={progress} active={active === s.id} onSelect={() => seek(s)} />
-        ))}
-      </ol>
+      {/* Soft fade from the frame into the bar instead of a hard line */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-10 bg-linear-to-t from-bg to-transparent" />
+      <div className="container-x flex h-full items-center gap-6 lg:gap-10">
+        <p className="hidden shrink-0 font-mono text-[0.6875rem] tracking-[0.18em] text-muted lg:block" aria-live="polite">
+          <span className={shown > 0 ? "text-accent" : ""}>{String(shown).padStart(2, "0")}</span>
+          <span className="mx-1.5 text-white/20">/</span>
+          {String(total).padStart(2, "0")}
+        </p>
+        <ol className="flex h-full min-w-0 flex-1 gap-2 md:gap-3">
+          {stepperSteps.map((s, i) => (
+            <StepperItem
+              key={s.id}
+              step={s}
+              progress={progress}
+              status={i === state.active ? "active" : i < state.done ? "done" : "upcoming"}
+              onSelect={() => seek(s)}
+            />
+          ))}
+        </ol>
+      </div>
     </nav>
   );
 }
