@@ -1,9 +1,9 @@
 /**
- * Captions for the SMT line flythrough on /process.
+ * Captions for the SMT line flythrough in the home page hero.
  *
  * `start` and `end` are fractions (0–1) of the pinned scroll distance.
  * Tune them so each caption appears while its machine is on screen:
- * run `npm run dev`, open /process?debug, and the overlay shows the live progress value.
+ * run `npm run dev`, open /?debug, and the overlay shows the live progress value.
  *
  * Entries with a `step` number appear in the bottom stepper; the intro and outro do not.
  */

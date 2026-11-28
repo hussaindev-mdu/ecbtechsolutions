@@ -10,7 +10,7 @@ const pillars = [
     title: "Electronics Manufacturing Services",
     description: "SMT PCB assembly on our own line in Coimbatore, from first prototypes to repeat production runs.",
     bullets: ["Prototype to production volumes", "SMT and through-hole assembly", "SPI and AOI inspection on every board"],
-    link: { label: "See our process", href: "/process" },
+    link: { label: "PCB assembly services", href: "/pcb-assembly" },
   },
   {
     id: "components-pillar",
@@ -18,7 +18,7 @@ const pillars = [
     title: "Electronic Components Wholesale",
     description: "Genuine components in bulk for manufacturers, OEMs and R&D teams, sourced against your BOM.",
     bullets: ["ICs, passives, connectors and more", "Traceable, genuine parts", "BOM-based quotations"],
-    link: { label: "Browse components", href: "/#components" },
+    link: { label: "Browse components", href: "/components" },
   },
   {
     id: "esd-pillar",
@@ -26,7 +26,7 @@ const pillars = [
     title: "ESD Products",
     description: "Everything to set up and maintain an ESD-protected area, from mats and straps to packaging.",
     bullets: ["Mats, straps and grounding", "Bins, trays and shielding bags", "Ionizers, garments and tools"],
-    link: { label: "View ESD products", href: "/#esd" },
+    link: { label: "View ESD products", href: "/esd-products" },
   },
 ];
 
@@ -55,7 +55,6 @@ export function Pillars() {
                 aria-hidden
                 className="absolute -top-px left-0 h-px w-0 bg-accent transition-[width] duration-700 ease-precise group-hover:w-full"
               />
-              <span id={p.id} className="absolute -top-20" aria-hidden />
               <span className="font-mono text-5xl font-light tracking-tight text-accent md:text-6xl">{p.number}</span>
               <h3 className="mt-8 text-xl font-medium leading-snug md:text-[1.375rem]">{p.title}</h3>
               <p className="mt-4 leading-relaxed">{p.description}</p>

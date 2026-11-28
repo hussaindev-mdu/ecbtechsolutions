@@ -1,6 +1,7 @@
 import { Icon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import type { EnquiryType } from "@/lib/contact-schema";
 import { fullAddress, siteConfig, whatsappHref } from "@/lib/site-config";
 import { ContactForm } from "./ContactForm";
 
@@ -19,7 +20,14 @@ function MapEmbed() {
   );
 }
 
-export function ContactSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
+export function ContactSection({
+  headingLevel = 2,
+  defaultEnquiry,
+}: {
+  headingLevel?: 1 | 2;
+  /** Pre-selects the enquiry type (e.g. on the ESD products page). */
+  defaultEnquiry?: EnquiryType;
+}) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-hairline py-24 md:py-32">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-12">
@@ -86,7 +94,7 @@ export function ContactSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
 
         <Reveal delay={0.12} className="lg:col-span-7 lg:pl-8">
           <div id="quote" className="rounded-[3px] border border-hairline bg-surface p-6 md:p-10">
-            <ContactForm />
+            <ContactForm defaultEnquiry={defaultEnquiry} />
           </div>
         </Reveal>
       </div>

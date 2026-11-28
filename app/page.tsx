@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/contact/ContactSection";
-import { ComponentsSection } from "@/components/home/ComponentsSection";
-import { EsdSection } from "@/components/home/EsdSection";
 import { Hero } from "@/components/home/Hero";
+import { LineHero } from "@/components/home/LineHero";
 import { Industries } from "@/components/home/Industries";
 import { NumbersBand } from "@/components/home/NumbersBand";
 import { Pillars } from "@/components/home/Pillars";
-import { ProcessTeaser } from "@/components/home/ProcessTeaser";
 import { Testimonials } from "@/components/home/Testimonials";
 import { WhyUs } from "@/components/home/WhyUs";
+import { StaticProcess } from "@/components/process/StaticProcess";
+
+/**
+ * Which scroll sequence the home hero uses.
+ * "line": SMT line flythrough with process captions (current).
+ * "pcb":  PCB assembly sequence ending on the finished board (hidden for now).
+ */
+const HOME_HERO: "line" | "pcb" = "line";
 
 export const metadata: Metadata = {
   title: "EMS Solutions India | PCB Assembly, Electronic Components & ESD Products in Coimbatore",
@@ -26,11 +32,15 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      {HOME_HERO === "line" ? (
+        <>
+          <LineHero />
+          <StaticProcess />
+        </>
+      ) : (
+        <Hero />
+      )}
       <Pillars />
-      <ProcessTeaser />
-      <ComponentsSection />
-      <EsdSection />
       <WhyUs />
       <Industries />
       <NumbersBand />

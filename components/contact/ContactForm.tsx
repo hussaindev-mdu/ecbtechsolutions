@@ -107,7 +107,7 @@ function Field({
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ defaultEnquiry }: { defaultEnquiry?: EnquiryType } = {}) {
   const uid = useId();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const statusRef = useRef<HTMLDivElement>(null);
@@ -128,7 +128,7 @@ export function ContactForm() {
       company: "",
       phone: "",
       email: "",
-      enquiry: "" as unknown as EnquiryType,
+      enquiry: defaultEnquiry ?? ("" as unknown as EnquiryType),
       quantity: "",
       message: "",
       website: "",

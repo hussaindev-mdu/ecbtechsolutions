@@ -43,9 +43,9 @@ export const siteConfig = {
   },
 
   businesses: [
-    { name: "PCB Assembly", full: "Electronics Manufacturing Services", href: "/#pcb-assembly" },
-    { name: "Components", full: "Electronic Components Wholesale", href: "/#components" },
-    { name: "ESD Products", full: "ESD Products", href: "/#esd" },
+    { name: "PCB Assembly", full: "Electronics Manufacturing Services", href: "/pcb-assembly" },
+    { name: "Components", full: "Electronic Components Wholesale", href: "/components" },
+    { name: "ESD Products", full: "ESD Products", href: "/esd-products" },
   ],
 
   /** Max upload size for Gerber/BOM attachments (see README: Vercel request body limit). */

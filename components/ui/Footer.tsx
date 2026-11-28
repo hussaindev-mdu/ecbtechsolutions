@@ -4,7 +4,10 @@ import { CircuitPattern } from "./CircuitPattern";
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "Our Process", href: "/process" },
+  { label: "Our Process", href: "/#process" },
+  { label: "PCB Assembly", href: "/pcb-assembly" },
+  { label: "Components", href: "/components" },
+  { label: "ESD Products", href: "/esd-products" },
   { label: "Contact & Quote", href: "/contact" },
 ];
 

@@ -23,9 +23,15 @@ export interface ScrollSequenceProps {
   finalImage?: string;
   /** Progress at which the final-image crossfade starts (default 0.92 = last 8%). */
   finalFadeStart?: number;
-  /** object-position X (0–1) in landscape, where frames cover the viewport. */
+  /**
+   * "contain" (default): the whole frame is shown, centred, and never drawn larger than its native
+   * pixel size, so frames are not zoomed or cropped. The page background fills any space around it.
+   * "cover": the frame fills the viewport and the overflow is cropped (zooms the frame in).
+   */
+  fit?: "contain" | "cover";
+  /** cover only: object-position X (0–1) in landscape. */
   focusX?: number;
-  /** In portrait viewports frames sit in a top band: `aspect` is the band's width/height, `focusX` its crop. */
+  /** cover only: in portrait, frames sit in a top band with this width/height `aspect`, cropped at `focusX`. */
   portrait?: { aspect: number; focusX: number };
   /** Accessible description of the animation. */
   label: string;
@@ -45,6 +51,7 @@ export function ScrollSequence({
   scrollLength,
   finalImage,
   finalFadeStart = 0.92,
+  fit = "contain",
   focusX = 0.5,
   portrait = { aspect: 1.25, focusX: 0.5 },
   label,
@@ -143,10 +150,9 @@ export function ScrollSequence({
     let lastDir = 1;
     let readyFlag = false;
 
+    // Always draw one whole frame (never a blend of two), so every frame is shown at full sharpness.
     const draw = (cur: number, fa: number) => {
-      const i0 = Math.floor(cur);
-      const frac = cur - i0;
-      const base = store.nearest(i0);
+      const base = store.nearest(Math.round(cur));
       if (!base) return false;
       const r = coverRect();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -156,14 +162,6 @@ export function ScrollSequence({
       ctx.clip();
       ctx.globalAlpha = 1;
       ctx.drawImage(base.bitmap, r.x, r.y, r.w, r.h);
-      // Blend toward the next frame for sub-frame smoothness.
-      if (base.index === i0 && frac > 0.02 && i0 < last) {
-        const next = store.get(i0 + 1);
-        if (next) {
-          ctx.globalAlpha = frac;
-          ctx.drawImage(next, r.x, r.y, r.w, r.h);
-        }
-      }
       if (fa > 0 && finalBitmap) {
         ctx.globalAlpha = fa;
         ctx.drawImage(finalBitmap, r.x, r.y, r.w, r.h);
@@ -189,7 +187,7 @@ export function ScrollSequence({
       store.setFocus(Math.round(current), lastDir);
 
       const fa = finalImage ? Math.min(1, Math.max(0, (p - finalFadeStart) / (1 - finalFadeStart))) : 0;
-      if (dirty || current !== lastDrawn.cur || fa !== lastDrawn.fa) {
+      if (dirty || Math.round(current) !== Math.round(lastDrawn.cur) || fa !== lastDrawn.fa) {
         if (draw(current, fa)) {
           dirty = false;
           lastDrawn = { cur: current, fa };
@@ -235,14 +233,20 @@ export function ScrollSequence({
     };
   }, [sequence, isMobile, reduced, finalImage, finalFadeStart, focusX, portrait.focusX, scrollYProgress]);
 
+  const native = getSequence(sequence, "desktop");
+  const nativeAspect = native.width / native.height;
+  const contain = fit === "contain";
   const stickyStyle = {
-    "--band-aspect": String(portrait.aspect),
+    "--band-aspect": String(contain ? nativeAspect : portrait.aspect),
+    "--frame-aspect": String(nativeAspect),
+    ...(contain ? { "--frame-w": `${native.width}px` } : {}),
     "--fx-land": `${focusX * 100}%`,
     "--fx-port": `${portrait.focusX * 100}%`,
   } as CSSProperties;
 
-  const rectClass =
-    "absolute inset-0 portrait:inset-auto portrait:left-0 portrait:right-0 portrait:top-(--band-top) portrait:h-(--band-h)";
+  const rectClass = contain
+    ? "seq-contain"
+    : "absolute inset-0 portrait:inset-auto portrait:left-0 portrait:right-0 portrait:top-(--band-top) portrait:h-(--band-h)";
 
   return (
     <section
@@ -274,8 +278,19 @@ export function ScrollSequence({
 
         {/* Edge fades so the frame dissolves into the page background. */}
         <div className={`${rectClass} pointer-events-none`} aria-hidden>
-          <div className="absolute inset-x-0 top-0 hidden h-[22%] bg-linear-to-b from-bg to-transparent portrait:block" />
-          <div className="absolute inset-x-0 bottom-0 h-[14%] bg-linear-to-t from-bg to-transparent portrait:h-[30%]" />
+          {contain ? (
+            <>
+              <div className="absolute inset-x-0 top-0 h-[10%] bg-linear-to-b from-bg to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-[16%] bg-linear-to-t from-bg to-transparent" />
+              <div className="absolute inset-y-0 left-0 w-[6%] bg-linear-to-r from-bg to-transparent" />
+              <div className="absolute inset-y-0 right-0 w-[6%] bg-linear-to-l from-bg to-transparent" />
+            </>
+          ) : (
+            <>
+              <div className="absolute inset-x-0 top-0 hidden h-[22%] bg-linear-to-b from-bg to-transparent portrait:block" />
+              <div className="absolute inset-x-0 bottom-0 h-[14%] bg-linear-to-t from-bg to-transparent portrait:h-[30%]" />
+            </>
+          )}
         </div>
 
         <SequenceProgressContext.Provider value={scrollYProgress}>

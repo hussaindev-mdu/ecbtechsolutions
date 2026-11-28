@@ -4,7 +4,8 @@ import { motion, useMotionValueEvent, useTransform, type MotionValue } from "fra
 import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { ScrollSequence, useSequenceProgress } from "@/components/scroll-sequence/ScrollSequence";
 import { useRangeFade } from "@/components/scroll-sequence/useRangeFade";
-import { ButtonLink } from "@/components/ui/Button";
+import { seekToStep } from "@/components/process/seek";
+import { Button } from "@/components/ui/Button";
 import { useFloatingUi } from "@/components/ui/FloatingUi";
 import { QuoteLink } from "@/components/ui/QuoteLink";
 import { finishedImage } from "@/lib/frames";
@@ -28,7 +29,7 @@ function Overlay({ progress, start, end, children }: { progress: MotionValue<num
   );
 }
 
-function Intro({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
+export function Intro({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
   const H = headingLevel === 1 ? "h1" : "h2";
   return (
     <>
@@ -43,9 +44,16 @@ function Intro({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
         <QuoteLink icon="arrowRight" className="max-[400px]:!px-4">
           Get a quote
         </QuoteLink>
-        <ButtonLink href="/process" variant="secondary" className="max-[400px]:!px-4">
+        <Button
+          type="button"
+          variant="secondary"
+          className="max-[400px]:!px-4"
+          onClick={() => {
+            if (!seekToStep()) window.location.assign("/#process");
+          }}
+        >
           See our process
-        </ButtonLink>
+        </Button>
       </div>
     </>
   );
@@ -65,7 +73,7 @@ function Tags() {
 }
 
 /** Shows the WhatsApp button only after the first 30% of the hero pin. */
-function WhatsAppGate() {
+export function WhatsAppGate() {
   const progress = useSequenceProgress();
   const { setWhatsappHidden } = useFloatingUi();
   useMotionValueEvent(progress, "change", (p) => setWhatsappHidden(p < 0.3));

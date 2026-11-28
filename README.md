@@ -16,16 +16,20 @@ npm run build && npm start   # production build
 
 ```
 app/
-  page.tsx                 Home (/)
-  process/page.tsx         SMT process (/process)
+  page.tsx                 Home (/): SMT line hero, pillars, why us, stats, testimonials, contact
+  pcb-assembly/page.tsx    PCB assembly (/pcb-assembly): services, exploded line view, capabilities
+  components/page.tsx      Electronic components wholesale (/components)
+  esd-products/page.tsx    ESD products (/esd-products)
   contact/page.tsx         Contact & quote (/contact)
   api/contact/route.ts     Form handler → Resend email with attachment
   layout.tsx               Fonts, nav, footer, WhatsApp button, LocalBusiness JSON-LD
   sitemap.ts, robots.ts, icon.svg, **/opengraph-image.tsx
 components/
   scroll-sequence/         <ScrollSequence/>, frame loader, useRangeFade
-  home/                    Hero and home sections
-  process/                 Line flythrough, captions, stepper, capabilities, CTA
+  home/                    Home hero (LineHero; Hero = hidden PCB version) and home sections
+  process/                 Line flythrough with captions and stepper (used by the home hero)
+  pcb/                     PCB assembly page sections
+  products/                Components and ESD category grids
   contact/                 Contact section, form, map
   ui/                      Nav, footer, buttons, icons, WhatsApp button, shared bits
 lib/
@@ -34,9 +38,9 @@ lib/
   frames.ts                Reads public/frames-manifest.json
   contact-schema.ts        Shared zod schema (client + server)
 public/
-  frames/{pcb,line}/{desktop,mobile}/frame-XXXX.webp
+  frames-v2/{pcb,line}/frame-XXXX.jpg  Master frames (watermark removed), served by the site
   frames-manifest.json     Frame counts, filename patterns, sizes (source of truth)
-  finished.webp, line-exploded.webp, line-exploded-mobile.webp
+  finished.png, line-exploded.png   Original stills, unmodified
 assets/og/                 Base photos for the generated Open Graph images
 ```
 
@@ -48,7 +52,7 @@ Search the code for `PLACEHOLDER`. You need to replace:
 - `components/home/NumbersBand.tsx`: the four stats.
 - `components/home/Testimonials.tsx`: all testimonial text, names and roles (the current ones are invented).
 - `components/home/Industries.tsx`: the industries list.
-- `components/process/Capabilities.tsx`: all capability values.
+- `components/pcb/Capabilities.tsx`: all capability values.
 
 To use a logo instead of the text wordmark, put the file in `public/` and set `logo: "/logo.svg"` in `site-config.ts`.
 
@@ -58,19 +62,23 @@ To use a logo instead of the text wordmark, put the file in `public/` and set `l
 
 - It loads frames only on the page that renders the sequence. The first frame is loaded first, then the rest nearest-first, in the direction of scroll.
 - Frames are fetched as compressed blobs and decoded with `createImageBitmap`. Only a memory-budgeted window of frames around the current position is kept decoded (about 160 MB on desktop, 56 MB on mobile), so scrubbing stays smooth without exhausting memory on phones.
-- Below 768px it uses the `mobile` frame set. In portrait viewports the frames are drawn into a band at the top (`portrait.aspect`, `portrait.focusX`) and the text sits below it.
+- Frames are the original exports (PCB 1920×1080 JPG, line 1280×720 JPG, all 720 line frames) and are drawn one whole frame at a time, never blended, so nothing reduces their quality. The manifest's `desktop` and `mobile` entries both point at the same files; to serve a lighter set to phones later, add a separate folder and point `mobile` at it. In portrait viewports the frames are drawn into a band at the top (`portrait.aspect`, `portrait.focusX`) and the text sits below it.
 - Overlays read progress with `useSequenceProgress()`. `useRangeFade(progress, start, end)` gives an overlay its fade in and out.
-- `prefers-reduced-motion`: no frames are loaded. Home shows `finished.webp`; Process shows the first line frame and the stages as a list.
+- `prefers-reduced-motion`: no frames are loaded. Home shows `finished.png`; Process shows the first line frame and the stages as a list.
 
 ### Tuning the process captions
 
-Edit `lib/process-steps.ts`. Each step has a `start` and `end` between 0 and 1, the fraction of the pinned scroll on `/process`.
+Edit `lib/process-steps.ts`. Each step has a `start` and `end` between 0 and 1, the fraction of the pinned scroll in the home page hero.
 
-1. Run `npm run dev` and open **`/process?debug`**. A readout in the top-left shows the live `progress` value and frame number.
+1. Run `npm run dev` and open **`/?debug`**. A readout in the top-left shows the live `progress` value and frame number.
 2. Scroll until a machine comes into view and note the progress value. Set that step's `start` there, and its `end` where the next machine takes over.
 3. Ranges should not overlap. Steps with a `step` number also appear in the bottom stepper, and clicking a step scrolls to 30% into its range.
 
-The overall speed is the `scrollLength` prop (600vh on /process, 220vh on the home hero). A larger value scrubs more slowly.
+The overall speed is the `scrollLength` prop (600vh for the line hero; the hidden PCB hero uses 220vh). A larger value scrubs more slowly.
+
+### Home hero
+
+The home hero is the SMT line flythrough with the process captions; the company intro replaces the first caption. The PCB assembly sequence is still in the code: set `HOME_HERO = "pcb"` in `app/page.tsx` to switch back. The old `/process` URL redirects to `/#process`.
 
 ## Environment variables
 
@@ -100,9 +108,10 @@ If `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing, the form shows a friendly 
 4. Deploy. Then add your domain under **Settings → Domains**, and set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
 5. In Resend, verify the sending domain (DNS records) and set `CONTACT_FROM_EMAIL` to an address on it.
 
-Frames are served with a 30-day cache header (`next.config.ts`). If you ever replace frame files, put them in a new folder (e.g. `/frames/pcb-v2/`) and update the manifest pattern, so visitors don't get stale cached frames.
+Frames are served with a 30-day cache header (`next.config.ts`). Frame folders are versioned (`/frames-v2/`). Whenever frame files change, copy them to a new folder (`/frames-v3/`), update the manifest `pattern`s and the `/frames-v2/:path*` header rule in `next.config.ts`, so no visitor (or dev browser) keeps showing stale cached frames.
 
 ## Assets notes
 
 - The page background `#020914` is sampled from the border of PCB frame 1, so the sequences have no visible edges. It is also stored in the manifest as `background`.
-- The watermark in the bottom-right of the source frames was removed by inpainting before export. The originals are in `source-frames/` (local only).
+- Download weight: the original frames total about 33 MB (PCB) and 86 MB (line). They load progressively, nearest frames first, but this is heavy on mobile data. Compressed WebP versions are kept locally in `source-frames/webp-compressed/` if you ever want a lighter mobile set.
+- The frames are used as exported, including the small sparkle mark in the bottom-right corner. Full-size originals are in `source-frames/` (local only).

@@ -93,8 +93,27 @@
 /* Geometry of the portrait "band" that ScrollSequence draws frames into. */
 .seq-sticky {
   --band-top: calc(4rem + 6svh);
-  --band-h: min(calc(100vw / var(--band-aspect, 1.25)), 50svh);
+  /* --frame-w is set only in "contain" mode, so frames never exceed their native pixel width */
+  --band-w: min(100vw, var(--frame-w, 100vw), calc(50svh * var(--band-aspect, 1.25)));
+  --band-h: calc(var(--band-w) / var(--band-aspect, 1.25));
   --band-bottom: calc(var(--band-top) + var(--band-h));
+}
+
+/* "contain" fit: whole frame, centred, at most its native size (no zoom, no crop). */
+.seq-contain {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100%, var(--frame-w), calc(100svh * var(--frame-aspect)));
+  aspect-ratio: var(--frame-aspect);
+}
+@media (orientation: portrait) {
+  .seq-contain {
+    top: var(--band-top);
+    transform: translateX(-50%);
+    width: var(--band-w);
+  }
 }
 
 @keyframes hint {

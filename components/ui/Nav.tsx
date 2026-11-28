@@ -11,10 +11,9 @@ import { Icon } from "./Icons";
 import { QuoteLink } from "./QuoteLink";
 
 const links = [
-  { label: "PCB Assembly", href: "/#pcb-assembly", match: null },
-  { label: "Our Process", href: "/process", match: "/process" },
-  { label: "Components", href: "/#components", match: null },
-  { label: "ESD Products", href: "/#esd", match: null },
+  { label: "PCB Assembly", href: "/pcb-assembly", match: "/pcb-assembly" },
+  { label: "Components", href: "/components", match: "/components" },
+  { label: "ESD Products", href: "/esd-products", match: "/esd-products" },
   { label: "Contact", href: "/contact", match: "/contact" },
 ] as const;
 

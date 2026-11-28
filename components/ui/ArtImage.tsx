@@ -2,7 +2,7 @@ import { getImageProps } from "next/image";
 
 /**
  * Art-directed image: serves the prepared mobile file below 768px and the desktop file above.
- * The files are already sized and compressed WebP, so they are served as-is (unoptimized).
+ * Files are the original exports and are served as-is (unoptimized) so quality is never reduced.
  */
 export function ArtImage({
   desktop,

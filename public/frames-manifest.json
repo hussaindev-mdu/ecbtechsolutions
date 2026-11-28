@@ -2,47 +2,41 @@
   "pcb": {
     "count": 94,
     "fps": 24,
-    "pattern": "/frames/pcb/{size}/frame-{index:04}.webp",
+    "note": "Watermark removed (only the 16px JPEG tiles under the sparkle were replaced). Folder is versioned: rename it (frames-v3, ...) whenever frames change, to bust caches.",
+    "pattern": "/frames-v2/pcb/frame-{index:04}.jpg",
     "sizes": {
       "desktop": {
-        "width": 1600,
-        "height": 900,
-        "quality": 80
+        "width": 1920,
+        "height": 1080
       },
       "mobile": {
-        "width": 800,
-        "height": 450,
-        "quality": 80
+        "width": 1920,
+        "height": 1080
       }
     },
-    "finished": "/finished.webp"
+    "finished": "/finished.png"
   },
   "line": {
-    "count": 360,
-    "fps": 12,
-    "note": "every other frame of the 720-frame / 30s source",
-    "pattern": "/frames/line/{size}/frame-{index:04}.webp",
+    "count": 720,
+    "fps": 24,
+    "note": "All 720 frames. Watermark removed (only the 16px JPEG tiles under the sparkle were replaced). Folder is versioned for cache busting.",
+    "pattern": "/frames-v2/line/frame-{index:04}.jpg",
     "sizes": {
       "desktop": {
         "width": 1280,
-        "height": 720,
-        "quality": 75
+        "height": 720
       },
       "mobile": {
-        "width": 720,
-        "height": 405,
-        "quality": 75
+        "width": 1280,
+        "height": 720
       }
     },
     "exploded": {
-      "desktop": "/line-exploded.webp",
-      "mobile": "/line-exploded-mobile.webp",
-      "width": 1600,
-      "height": 901
+      "desktop": "/line-exploded.png",
+      "mobile": "/line-exploded.png",
+      "width": 1672,
+      "height": 941
     }
-  },
-  "watermark": {
-    "note": "Sparkle watermark removed from every frame by inpainting (2026-11-28). No canvas crop needed."
   },
   "background": "#020914"
 }

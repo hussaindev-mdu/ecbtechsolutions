@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ScrollSequence, useSequenceProgress } from "@/components/scroll-sequence/ScrollSequence";
 import { useRangeFade } from "@/components/scroll-sequence/useRangeFade";
 import { useFloatingUi } from "@/components/ui/FloatingUi";
@@ -120,19 +120,53 @@ function Stepper() {
   );
 }
 
-function Overlays() {
+/** Replaces the first caption (the wide shot of the line) with custom content, e.g. the home page intro. */
+function IntroOverlay({ step, progress, children }: { step: ProcessStep; progress: MotionValue<number>; children: ReactNode }) {
+  const { opacity, y, pointerEvents, visibility } = useRangeFade(progress, step.start, step.end, 0.03, 20);
+  return (
+    <motion.div style={{ opacity, visibility }} className="absolute inset-0">
+      {/* Legibility wash over the dark area above the machines (landscape). */}
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[48%] bg-linear-to-b from-bg/90 via-bg/60 to-transparent portrait:hidden" />
+      <motion.div
+        style={{ y, pointerEvents }}
+        className="absolute inset-x-0 top-[calc(4rem+4svh)] container-x portrait:top-auto portrait:bottom-[calc(56px+1.25rem)]"
+      >
+        <div className="max-w-2xl">{children}</div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function Overlays({ intro, whatsappGate }: { intro?: ReactNode; whatsappGate?: ReactNode }) {
   const progress = useSequenceProgress();
   return (
     <>
-      {processSteps.map((s) => (
-        <Caption key={s.id} step={s} progress={progress} />
-      ))}
+      {processSteps.map((s, i) =>
+        i === 0 && intro ? (
+          <IntroOverlay key={s.id} step={s} progress={progress}>
+            {intro}
+          </IntroOverlay>
+        ) : (
+          <Caption key={s.id} step={s} progress={progress} />
+        ),
+      )}
       <Stepper />
+      {whatsappGate}
     </>
   );
 }
 
-export function LineSequence() {
+export function LineSequence({
+  intro,
+  whatsappGate,
+  id = "process",
+}: {
+  /** Content shown over the opening wide shot instead of the first caption. */
+  intro?: ReactNode;
+  /** Optional element rendered inside the sequence (e.g. the home page WhatsApp gate). */
+  whatsappGate?: ReactNode;
+  id?: string;
+} = {}) {
   return (
     <div className="motion-reduce:hidden">
       <ScrollSequence
@@ -140,9 +174,9 @@ export function LineSequence() {
         scrollLength={600}
         portrait={{ aspect: 1.15, focusX: 0.5 }}
         label="Animation: the camera travels along the SMT assembly line, from loader to unloader"
-        id="smt-line"
+        id={id}
       >
-        <Overlays />
+        <Overlays intro={intro} whatsappGate={whatsappGate} />
       </ScrollSequence>
       {/* Text alternative for screen readers */}
       <ol className="sr-only" aria-label="SMT process stages">
