@@ -8,6 +8,7 @@ import { seekToStep } from "@/components/process/seek";
 import { Button } from "@/components/ui/Button";
 import { useFloatingUi } from "@/components/ui/FloatingUi";
 import { QuoteLink } from "@/components/ui/QuoteLink";
+import { asset } from "@/lib/base-path";
 import { finishedImage } from "@/lib/frames";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { siteConfig } from "@/lib/site-config";
@@ -49,7 +50,7 @@ export function Intro({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
           variant="secondary"
           className="max-[400px]:!px-4"
           onClick={() => {
-            if (!seekToStep()) window.location.assign("/#process");
+            if (!seekToStep()) window.location.assign(asset("/#process"));
           }}
         >
           See our process

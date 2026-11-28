@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DURATION, EASE } from "@/lib/motion";
+import { asset } from "@/lib/base-path";
 import { siteConfig } from "@/lib/site-config";
 import { Icon } from "./Icons";
 import { QuoteLink } from "./QuoteLink";
@@ -19,7 +20,7 @@ const links = [
 
 function Wordmark() {
   if (siteConfig.logo) {
-    return <Image src={siteConfig.logo} alt={siteConfig.name} width={160} height={32} priority className="h-7 w-auto" />;
+    return <Image src={asset(siteConfig.logo)} alt={siteConfig.name} width={160} height={32} priority className="h-7 w-auto" />;
   }
   return (
     <span className="flex items-center gap-2.5 font-display text-[1.0625rem] font-medium tracking-[-0.01em] text-ink">

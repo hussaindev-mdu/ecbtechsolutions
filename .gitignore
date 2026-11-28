@@ -9,3 +9,4 @@ next-env.d.ts
 .vercel
 # Original full-resolution source frames (not deployed)
 source-frames
+.api-disabled-for-pages

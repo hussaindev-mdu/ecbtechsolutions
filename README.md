@@ -110,6 +110,24 @@ If `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing, the form shows a friendly 
 
 Frames are served with a 30-day cache header (`next.config.ts`). Frame folders are versioned (`/frames-v2/`). Whenever frame files change, copy them to a new folder (`/frames-v3/`), update the manifest `pattern`s and the `/frames-v2/:path*` header rule in `next.config.ts`, so no visitor (or dev browser) keeps showing stale cached frames.
 
+## Deploying to GitHub Pages
+
+The site can also be published as a static site to `https://hussaindev-mdu.github.io/ecbtechsolutions/`.
+
+```bash
+npm run deploy        # builds the static export to ./out and pushes it to the gh-pages branch
+```
+
+Then in GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` / root**.
+
+How it works:
+- `npm run build:pages` (`scripts/build-pages.mjs`) builds with `GITHUB_PAGES=true`: `output: "export"`, base path `/<repo>` (read from the git remote), `trailingSlash`, unoptimized images. It writes `out/.nojekyll` so GitHub keeps the `_next/` folder.
+- `lib/base-path.ts` → `asset()` prefixes frame and image URLs with the base path; `next/link` handles page links itself.
+- **No server on GitHub Pages:** the `/api/contact` route is left out of this build (it is moved aside during the build and restored afterwards). Set `NEXT_PUBLIC_CONTACT_ENDPOINT` to a form service URL (e.g. Formspree `https://formspree.io/f/xxxxxxx`) before deploying, or the form shows its error message with the WhatsApp link. File attachments need a paid plan on most form services.
+- Headers (long frame caching) and the `/process` redirect only apply on Vercel/Node hosting.
+- Custom domain: `PAGES_BASE_PATH= PAGES_CNAME=www.yourdomain.in NEXT_PUBLIC_SITE_URL=https://www.yourdomain.in npm run deploy`.
+- The export is about 150 MB because the frames are full-quality JPGs (within GitHub Pages' 1 GB limit).
+
 ## Assets notes
 
 - The page background `#020914` is sampled from the border of PCB frame 1, so the sequences have no visible edges. It is also stored in the manifest as `background`.

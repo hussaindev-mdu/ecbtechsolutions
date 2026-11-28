@@ -15,6 +15,7 @@ import {
   validateAttachment,
   type EnquiryType,
 } from "@/lib/contact-schema";
+import { asset } from "@/lib/base-path";
 import { DURATION, EASE } from "@/lib/motion";
 import { siteConfig, whatsappHref } from "@/lib/site-config";
 
@@ -37,6 +38,13 @@ type Status =
   | { kind: "success" }
   | { kind: "error"; message: string };
 
+/**
+ * Where the form posts. Default: this site's /api/contact route (Vercel / Node hosting).
+ * Static hosting (GitHub Pages) has no server, so set NEXT_PUBLIC_CONTACT_ENDPOINT to a form
+ * service URL instead, e.g. https://formspree.io/f/xxxxxxx
+ */
+const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || asset("/api/contact");
+
 const fieldBase =
   "block w-full rounded-[3px] border bg-bg/60 px-4 text-[0.9375rem] text-ink placeholder:text-muted transition-colors duration-300 focus:border-accent focus:outline-none focus-visible:outline-none";
 
@@ -52,7 +60,8 @@ function send(data: FormData, onProgress: (p: number) => void) {
   return new Promise<{ status: number; body: { ok?: boolean; error?: string; fieldErrors?: Record<string, string[]> } }>(
     (resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.open("POST", "/api/contact");
+      xhr.open("POST", CONTACT_ENDPOINT);
+      xhr.setRequestHeader("Accept", "application/json");
       xhr.responseType = "json";
       xhr.upload.onprogress = (e) => {
         if (e.lengthComputable) onProgress(e.loaded / e.total);

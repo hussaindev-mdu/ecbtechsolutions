@@ -8,3 +8,6 @@ export default function robots(): MetadataRoute.Robots {
     host: siteConfig.url,
   };
 }
+
+// Generated at build time (required for the GitHub Pages static export).
+export const dynamic = "force-static";

@@ -7,3 +7,6 @@ export const contentType = "image/png";
 export default function Image() {
   return renderOg({ image: "pcb", label: "PCB Assembly · Components · ESD", title: "Electronics manufacturing under one roof." });
 }
+
+// Generated at build time (required for the GitHub Pages static export).
+export const dynamic = "force-static";
