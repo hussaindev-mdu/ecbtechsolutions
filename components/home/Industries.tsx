@@ -29,8 +29,9 @@ export function Industries() {
             {industries.map((name) => (
               <li
                 key={name}
-                className="rounded-[3px] border border-hairline-strong px-4 py-2.5 text-sm text-ink transition-colors duration-300 hover:border-accent"
+                className="group flex items-center gap-2.5 rounded-full border border-hairline-strong bg-surface/50 px-5 py-2.5 text-sm text-ink transition-[border-color,background-color] duration-300 hover:border-accent hover:bg-surface"
               >
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-teal transition-transform duration-300 group-hover:scale-150" />
                 {name}
               </li>
             ))}

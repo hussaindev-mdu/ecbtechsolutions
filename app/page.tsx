@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/contact/ContactSection";
+import { Certifications } from "@/components/home/Certifications";
 import { Hero } from "@/components/home/Hero";
 import { LineHero } from "@/components/home/LineHero";
 import { Industries } from "@/components/home/Industries";
 import { NumbersBand } from "@/components/home/NumbersBand";
-import { Pillars } from "@/components/home/Pillars";
+import { Services } from "@/components/home/Services";
 import { Testimonials } from "@/components/home/Testimonials";
 import { WhyUs } from "@/components/home/WhyUs";
 import { StaticProcess } from "@/components/process/StaticProcess";
+import { siteConfig } from "@/lib/site-config";
 
 /**
  * Which scroll sequence the home hero uses.
@@ -40,11 +42,12 @@ export default function HomePage() {
       ) : (
         <Hero />
       )}
-      <Pillars />
+      <Services />
       <WhyUs />
+      <Certifications />
       <Industries />
-      <NumbersBand />
-      <Testimonials />
+      {siteConfig.show.stats && <NumbersBand />}
+      {siteConfig.show.testimonials && <Testimonials />}
       <ContactSection />
     </>
   );

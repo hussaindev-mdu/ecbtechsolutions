@@ -17,7 +17,7 @@ npm run build && npm start   # production build
 ```
 app/
   page.tsx                 Home (/): SMT line hero, pillars, why us, stats, testimonials, contact
-  pcb-assembly/page.tsx    PCB assembly (/pcb-assembly): services, exploded line view, capabilities
+  pcb-assembly/page.tsx    PCB assembly (/pcb-assembly): services, process, quality, industries, capabilities, FAQ
   components/page.tsx      Electronic components wholesale (/components)
   esd-products/page.tsx    ESD products (/esd-products)
   contact/page.tsx         Contact & quote (/contact)
@@ -40,7 +40,7 @@ lib/
 public/
   frames-v3/{pcb,line}/{desktop,mobile}/frame-XXXX.webp  Frames served by the site (WebP)
   frames-manifest.json     Frame counts, filename patterns, sizes (source of truth)
-  finished.png, line-exploded.png   Original stills, unmodified
+  finished.png   Original still of the finished board (hidden PCB hero)
 assets/og/                 Base photos for the generated Open Graph images
 ```
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/contact/ContactSection";
+import { EsdProducts } from "@/components/products/EsdProducts";
 import { EsdSection } from "@/components/products/EsdSection";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -25,6 +26,7 @@ export default function EsdProductsPage() {
         enquiry="ESD Products"
         cta="Ask about ESD products"
       />
+      <EsdProducts />
       <EsdSection />
       <ContactSection defaultEnquiry="ESD Products" />
     </>

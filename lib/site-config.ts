@@ -5,10 +5,10 @@
 export const siteConfig = {
   name: "EMS Solutions India",
   shortName: "EMS Solutions",
-  /** Set to an image path (e.g. "/logo.svg") to swap the wordmark for a logo. */
-  logo: null as string | null,
-  /** PLACEHOLDER: year the company was founded. */
-  foundedYear: "[YEAR]",
+  /** Brand logo for the dark site (transparent, light lettering). Set to null to use the text wordmark. */
+  logo: { src: "/brand/logo-on-dark.webp", width: 850, height: 240 } as { src: string; width: number; height: number } | null,
+  /** Year the company was founded, e.g. "2012". Leave empty to hide "Since …" in the hero. */
+  foundedYear: "",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com", // PLACEHOLDER via env
 
   phone: {
@@ -18,6 +18,8 @@ export const siteConfig = {
   whatsapp: {
     number: "919894579904",
     message: "Hi EMS Solutions India, I'd like a quote",
+    /** Name shown in the WhatsApp greeting ("Hi, I'm …"). Leave empty for "Hi there!". */
+    agentName: "",
   },
   /** PLACEHOLDER: public email shown on the site (form submissions go to CONTACT_TO_EMAIL). */
   email: "info@example.com",
@@ -43,10 +45,36 @@ export const siteConfig = {
   },
 
   businesses: [
+    { name: "PCB Design", full: "PCB Design", href: "/pcb-design" },
+    { name: "PCB Fabrication", full: "PCB Fabrication", href: "/pcb-fabrication" },
     { name: "PCB Assembly", full: "Electronics Manufacturing Services", href: "/pcb-assembly" },
-    { name: "Components", full: "Electronic Components Wholesale", href: "/components" },
+    { name: "Component Sourcing", full: "Electronic Component Sourcing", href: "/component-sourcing" },
     { name: "ESD Products", full: "ESD Products", href: "/esd-products" },
+    { name: "Industrial Consumables", full: "Industrial Consumables", href: "/industrial-consumables" },
   ],
+
+  /**
+   * Certifications shown on the site. Make sure every entry is current before publishing.
+   * `logo` is a file in /public/certs. Replace the IATF seal with the official mark from your
+   * certification body when you have it (the supplied image was a watermarked stock preview).
+   */
+  certifications: [
+    { code: "ISO 9001:2015", scope: "Quality management", logo: "/certs/iso-9001-2015.webp" },
+    { code: "IATF 16949:2016", scope: "Automotive quality", logo: "/certs/iatf-16949-2016.svg" },
+    { code: "ISO 13485", scope: "Medical devices", logo: "/certs/iso-13485.webp" },
+    { code: "AS9100D", scope: "Aerospace quality", logo: "/certs/as9100d.webp" },
+    { code: "IPC-A-610", scope: "Electronic assembly workmanship", logo: "/certs/ipc-a-610.webp" },
+    { code: "ISO 27001", scope: "Information security", logo: "/certs/iso-27001.webp" },
+  ],
+
+  /**
+   * Content switches. Sections whose content is still a placeholder stay hidden on the live
+   * site until real content is added (placeholder text makes the site look unfinished).
+   */
+  show: {
+    testimonials: false, // turn on after adding real client reviews in Testimonials.tsx
+    stats: false, // turn on after adding real figures in NumbersBand.tsx
+  },
 
   /** Max upload size for Gerber/BOM attachments (see README: Vercel request body limit). */
   uploadMaxMB: 10,
@@ -56,9 +84,19 @@ export const whatsappHref = `https://wa.me/${siteConfig.whatsapp.number}?text=${
   siteConfig.whatsapp.message,
 )}`;
 
+const isPlaceholder = (v: string) => !v || v.includes("[") || v.includes("example.com");
+
+/** Address for display; placeholder parts are left out until filled in. */
 export const fullAddress = [
-  siteConfig.address.street,
+  isPlaceholder(siteConfig.address.street) ? "" : siteConfig.address.street,
   siteConfig.address.locality,
-  `${siteConfig.address.region} ${siteConfig.address.postalCode}`,
+  [siteConfig.address.region, isPlaceholder(siteConfig.address.postalCode) ? "" : siteConfig.address.postalCode]
+    .filter(Boolean)
+    .join(" "),
   siteConfig.address.countryName,
-].join(", ");
+]
+  .filter(Boolean)
+  .join(", ");
+
+/** Public email, or null while it is still the placeholder (so it is not shown). */
+export const publicEmail: string | null = isPlaceholder(siteConfig.email) ? null : siteConfig.email;

@@ -5,7 +5,7 @@ import { FloatingUiProvider } from "@/components/ui/FloatingUi";
 import { Nav } from "@/components/ui/Nav";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { pageBackground } from "@/lib/frames";
-import { siteConfig } from "@/lib/site-config";
+import { publicEmail, siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
@@ -44,16 +44,16 @@ function LocalBusinessJsonLd() {
     name: siteConfig.name,
     url: siteConfig.url,
     telephone: siteConfig.phone.tel,
-    email: siteConfig.email,
+    email: publicEmail ?? undefined,
     image: `${siteConfig.url}/opengraph-image`,
     description:
       "Electronics manufacturing services (SMT PCB assembly), electronic components wholesale and ESD products in Coimbatore, Tamil Nadu.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: address.street,
+      streetAddress: address.street.includes("[") ? undefined : address.street,
       addressLocality: address.locality,
       addressRegion: address.region,
-      postalCode: address.postalCode,
+      postalCode: address.postalCode.includes("[") ? undefined : address.postalCode,
       addressCountry: address.country,
     },
     geo: { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng },
@@ -77,9 +77,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en-IN"
       data-scroll-behavior="smooth"
+      // Browser extensions (Grammarly, translators, dark-mode tools) often add attributes here before React loads.
+      suppressHydrationWarning
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body className="min-h-svh">
+      <body className="min-h-svh" suppressHydrationWarning>
         <FloatingUiProvider>
           <Nav />
           <main id="main">{children}</main>

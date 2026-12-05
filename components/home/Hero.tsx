@@ -34,12 +34,14 @@ export function Intro({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
   const H = headingLevel === 1 ? "h1" : "h2";
   return (
     <>
-      <p className="label text-accent">Coimbatore · Since {siteConfig.foundedYear}</p>
-      <H className="mt-4 text-[2.125rem] leading-[1.02] min-[400px]:text-[2.375rem] font-medium md:text-[clamp(2.5rem,3.7vw,3.75rem)]">
-        EMS Solutions India
+      <p className="label text-accent">
+        {siteConfig.name} · Coimbatore{siteConfig.foundedYear ? ` · Since ${siteConfig.foundedYear}` : ""}
+      </p>
+      <H className="mt-4 max-w-[17ch] text-[2.125rem] leading-[1.04] min-[400px]:text-[2.375rem] font-medium md:max-w-[22ch] md:text-[clamp(2.375rem,3.2vw,3.25rem)]">
+        PCB assembly, from prototype to mass production.
       </H>
-      <p className="mt-4 max-w-md text-base leading-relaxed md:mt-5 md:text-lg">
-        Electronics manufacturing, components and ESD solutions under one roof.
+      <p className="mt-4 max-w-2xl text-base leading-relaxed md:mt-5 md:text-lg">
+        SMT assembly, component procurement and ESD solutions under one roof.
       </p>
       <div className="mt-6 flex flex-wrap gap-2.5 md:mt-8 md:gap-3">
         <QuoteLink icon="arrowRight" className="max-[400px]:!px-4">

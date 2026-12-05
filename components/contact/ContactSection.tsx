@@ -2,7 +2,7 @@ import { Icon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { EnquiryType } from "@/lib/contact-schema";
-import { fullAddress, siteConfig, whatsappHref } from "@/lib/site-config";
+import { fullAddress, publicEmail, siteConfig, whatsappHref } from "@/lib/site-config";
 import { ContactForm } from "./ContactForm";
 
 function MapEmbed() {
@@ -62,12 +62,14 @@ export function ContactSection({
                   {siteConfig.phone.display}
                 </a>
               </li>
-              <li className="flex items-center gap-4">
-                <Icon name="mail" size={20} className="text-accent" />
-                <a href={`mailto:${siteConfig.email}`} className="text-ink hover:text-accent">
-                  {siteConfig.email}
-                </a>
-              </li>
+              {publicEmail && (
+                <li className="flex items-center gap-4">
+                  <Icon name="mail" size={20} className="text-accent" />
+                  <a href={`mailto:${publicEmail}`} className="text-ink hover:text-accent">
+                    {publicEmail}
+                  </a>
+                </li>
+              )}
               <li className="flex items-start gap-4">
                 <Icon name="pin" size={20} className="shrink-0 text-accent" />
                 <span>{fullAddress}</span>

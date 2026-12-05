@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="IATF 16949:2016 certified company">
+  <!-- Clean replacement seal. Swap for the official mark from your certification body when available. -->
+  <defs>
+    <path id="top" d="M 62 200 A 138 138 0 0 1 338 200" />
+    <path id="bottom" d="M 52 200 A 148 148 0 0 0 348 200" />
+  </defs>
+  <rect width="400" height="400" fill="#ffffff" />
+  <circle cx="200" cy="200" r="186" fill="none" stroke="#1f5fae" stroke-width="5" />
+  <text font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="9" fill="#1f5fae">
+    <textPath href="#top" startOffset="50%" text-anchor="middle">CERTIFIED</textPath>
+  </text>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="9" fill="#1f5fae">
+    <textPath href="#bottom" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">COMPANY</textPath>
+  </text>
+  <circle cx="200" cy="200" r="122" fill="#1f5fae" />
+  <!-- globe lines (above and below the wordmark) -->
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round">
+    <path d="M 128 166 Q 200 128 272 166" />
+    <path d="M 146 138 Q 200 108 254 138" />
+    <path d="M 200 102 L 200 152" />
+    <path d="M 168 110 Q 160 132 162 158" />
+    <path d="M 232 110 Q 240 132 238 158" />
+    <path d="M 134 270 Q 200 304 266 270" />
+    <path d="M 156 292 Q 200 316 244 292" />
+    <path d="M 200 276 L 200 318" />
+  </g>
+  <text x="200" y="224" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" fill="#ffffff" letter-spacing="2">IATF</text>
+  <text x="200" y="256" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#ffffff">16949:2016</text>
+</svg>

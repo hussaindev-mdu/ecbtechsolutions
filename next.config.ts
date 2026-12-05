@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
         basePath: basePath || undefined,
         trailingSlash: true,
         images: { unoptimized: true },
+        // The API route is set aside during this build, which breaks type files a running dev
+        // server may have generated. Types are checked separately (`npm run typecheck`, CI step).
+        typescript: { ignoreBuildErrors: true },
       }
     : {
         async headers() {
@@ -28,7 +31,6 @@ const nextConfig: NextConfig = {
           return [
             { source: "/frames-v3/:path*", headers: longCache },
             { source: "/finished.png", headers: longCache },
-            { source: "/line-exploded.png", headers: longCache },
           ];
         },
         async redirects() {

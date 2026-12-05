@@ -24,6 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       # Static export to ./out, served from /<repo name> (read from the git remote).
       - run: npm run build:pages
         env:

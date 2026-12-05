@@ -12,15 +12,28 @@ import { Icon } from "./Icons";
 import { QuoteLink } from "./QuoteLink";
 
 const links = [
+  { label: "PCB Design", href: "/pcb-design", match: "/pcb-design" },
+  { label: "PCB Fabrication", href: "/pcb-fabrication", match: "/pcb-fabrication" },
   { label: "PCB Assembly", href: "/pcb-assembly", match: "/pcb-assembly" },
-  { label: "Components", href: "/components", match: "/components" },
+  { label: "Component Sourcing", href: "/component-sourcing", match: "/component-sourcing" },
   { label: "ESD Products", href: "/esd-products", match: "/esd-products" },
+  { label: "Consumables", href: "/industrial-consumables", match: "/industrial-consumables" },
   { label: "Contact", href: "/contact", match: "/contact" },
 ] as const;
 
 function Wordmark() {
   if (siteConfig.logo) {
-    return <Image src={asset(siteConfig.logo)} alt={siteConfig.name} width={160} height={32} priority className="h-7 w-auto" />;
+    return (
+      <Image
+        src={asset(siteConfig.logo.src)}
+        alt={siteConfig.name}
+        width={siteConfig.logo.width}
+        height={siteConfig.logo.height}
+        priority
+        unoptimized
+        className="h-9 w-auto md:h-10"
+      />
+    );
   }
   return (
     <span className="flex items-center gap-2.5 font-display text-[1.0625rem] font-medium tracking-[-0.01em] text-ink">
@@ -79,8 +92,8 @@ export function Nav() {
           <Wordmark />
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
-          <ul className="flex items-center gap-7">
+        <div className="hidden items-center gap-8 xl:flex">
+          <ul className="flex items-center gap-6">
             {links.map((l) => {
               const active = l.match !== null && pathname === l.match;
               return (
@@ -110,7 +123,7 @@ export function Nav() {
         <button
           ref={menuButtonRef}
           type="button"
-          className="relative z-50 -mr-2 grid h-11 w-11 place-items-center text-ink lg:hidden"
+          className="relative z-50 -mr-2 grid h-11 w-11 place-items-center text-ink xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -127,7 +140,7 @@ export function Nav() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-40 flex flex-col bg-bg px-5 pb-10 pt-24 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-bg px-5 pb-10 pt-24 xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

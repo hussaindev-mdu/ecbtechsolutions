@@ -27,7 +27,7 @@ export function ComponentsSection() {
           />
           <Reveal className="max-w-sm md:pb-1">
             <p className="leading-relaxed">
-              Genuine, traceable parts in bulk, for production lines, OEMs and R&D teams. Send us your BOM and we quote
+              Active and passive components for production lines, OEMs and R&D teams, sourced to your BOM. Send us your BOM and we quote
               the full list.
             </p>
           </Reveal>
@@ -36,7 +36,7 @@ export function ComponentsSection() {
           <TileGrid items={categories} />
         </div>
         <Reveal className="mt-12 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="label text-muted">Genuine parts · Bulk supply · BOM-based quotes</p>
+          <p className="label text-muted">Active & passive parts · No minimum order · BOM-based quotes</p>
           <QuoteLink enquiry="Electronic Components" icon="arrowRight">
             Send your BOM for a quote
           </QuoteLink>

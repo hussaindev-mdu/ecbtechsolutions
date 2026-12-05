@@ -30,12 +30,6 @@
         "width": 960,
         "height": 540
       }
-    },
-    "exploded": {
-      "desktop": "/line-exploded.png",
-      "mobile": "/line-exploded.png",
-      "width": 1672,
-      "height": 941
     }
   },
   "background": "#020914"

@@ -30,14 +30,14 @@ export function firstFrame(name: SequenceName, size: FrameSize) {
   return formatPattern(manifest[name].pattern, size, 1);
 }
 
+/** URL of a specific frame (1-based index), e.g. for photographic crops on other sections. */
+export function frameUrl(name: SequenceName, size: FrameSize, index: number) {
+  return formatPattern(manifest[name].pattern, size, index);
+}
+
 export function frameCount(name: SequenceName) {
   return manifest[name].count;
 }
 
 export const finishedImage = asset(manifest.pcb.finished);
-export const explodedImage = {
-  ...manifest.line.exploded,
-  desktop: asset(manifest.line.exploded.desktop),
-  mobile: asset(manifest.line.exploded.mobile),
-};
 export const pageBackground = manifest.background;
