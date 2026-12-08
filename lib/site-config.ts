@@ -6,7 +6,13 @@ export const siteConfig = {
   name: "EMS Solutions India",
   shortName: "EMS Solutions",
   /** Brand logo for the dark site (transparent, light lettering). Set to null to use the text wordmark. */
-  logo: { src: "/brand/logo-on-dark.webp", width: 850, height: 240 } as { src: string; width: number; height: number } | null,
+  logo: { src: "/brand/logo-on-dark.webp", srcLight: "/brand/logo-on-light.webp", width: 850, height: 240 } as {
+    src: string;
+    /** Version for the light theme (dark lettering). */
+    srcLight?: string;
+    width: number;
+    height: number;
+  } | null,
   /** Year the company was founded, e.g. "2012". Leave empty to hide "Since …" in the hero. */
   foundedYear: "",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com", // PLACEHOLDER via env
@@ -59,12 +65,60 @@ export const siteConfig = {
    * certification body when you have it (the supplied image was a watermarked stock preview).
    */
   certifications: [
-    { code: "ISO 9001:2015", scope: "Quality management", logo: "/certs/iso-9001-2015.webp" },
-    { code: "IATF 16949:2016", scope: "Automotive quality", logo: "/certs/iatf-16949-2016.svg" },
-    { code: "ISO 13485", scope: "Medical devices", logo: "/certs/iso-13485.webp" },
-    { code: "AS9100D", scope: "Aerospace quality", logo: "/certs/as9100d.webp" },
-    { code: "IPC-A-610", scope: "Electronic assembly workmanship", logo: "/certs/ipc-a-610.webp" },
-    { code: "ISO 27001", scope: "Information security", logo: "/certs/iso-27001.webp" },
+    {
+      code: "ISO 9001:2015",
+      title: "Quality Management System",
+      scope: "Quality management",
+      text: "The international standard for quality management: consistent processes, documented controls and continual improvement.",
+      logo: "/certs/iso-9001-2015.webp",
+    },
+    {
+      code: "IATF 16949:2016",
+      title: "Automotive Quality Management",
+      scope: "Automotive quality",
+      text: "Quality requirements for the automotive supply chain, focused on defect prevention and reduced variation.",
+      logo: "/certs/iatf-16949-2016.svg",
+    },
+    {
+      code: "ISO 13485",
+      title: "Medical Devices Quality Management",
+      scope: "Medical devices",
+      text: "Quality management requirements for the design and manufacture of medical devices, with the traceability the sector needs.",
+      logo: "/certs/iso-13485.webp",
+    },
+    {
+      code: "AS9100D",
+      title: "Aerospace Quality Management",
+      scope: "Aerospace quality",
+      text: "Quality management requirements for the aviation, space and defence industries.",
+      logo: "/certs/as9100d.webp",
+    },
+    {
+      code: "IPC-A-610",
+      title: "Acceptability of Electronic Assemblies",
+      scope: "Electronic assembly workmanship",
+      text: "The industry standard for workmanship and acceptance criteria of soldered electronic assemblies.",
+      logo: "/certs/ipc-a-610.webp",
+    },
+    {
+      code: "ISO 27001",
+      title: "Information Security Management",
+      scope: "Information security",
+      text: "A framework for managing and protecting sensitive information, such as your design files and data.",
+      logo: "/certs/iso-27001.webp",
+    },
+  ],
+
+  /** Years of industry experience, shown in the stats band. */
+  experienceYears: 5,
+
+  /** Cities where the main customers are. Coordinates place the dots on the reach map. */
+  cities: [
+    { name: "Coimbatore", lat: 11.0168, lng: 76.9558, hq: true },
+    { name: "Chennai", lat: 13.0827, lng: 80.2707 },
+    { name: "Bangalore", lat: 12.9716, lng: 77.5946 },
+    { name: "Kochi", lat: 9.9312, lng: 76.2673 },
+    { name: "Mumbai", lat: 19.076, lng: 72.8777 },
   ],
 
   /**
@@ -73,7 +127,7 @@ export const siteConfig = {
    */
   show: {
     testimonials: false, // turn on after adding real client reviews in Testimonials.tsx
-    stats: false, // turn on after adding real figures in NumbersBand.tsx
+    stats: true, // real figures only (see NumbersBand.tsx)
   },
 
   /** Max upload size for Gerber/BOM attachments (see README: Vercel request body limit). */

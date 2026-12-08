@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { siteConfig } from "./site-config";
 
-export const enquiryTypes = ["PCB Design", "PCB Fabrication", "PCB Assembly", "Electronic Components", "ESD Products", "Industrial Consumables", "Other"] as const;
+export const enquiryTypes = ["PCB Design", "PCB Fabrication", "PCB Assembly", "3D Printing", "Electronic Components", "ESD Products", "Industrial Consumables", "Other"] as const;
 export type EnquiryType = (typeof enquiryTypes)[number];
 
 /** Indian mobile: optional +91 / 91 / 0 prefix, then 10 digits starting 6–9. Spaces and dashes allowed. */

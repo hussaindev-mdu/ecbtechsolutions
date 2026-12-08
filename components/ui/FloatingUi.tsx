@@ -16,12 +16,11 @@ const FloatingUiContext = createContext<FloatingUiState | null>(null);
 
 export function FloatingUiProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  // Home starts hidden so the button never flashes in over the hero before it is allowed.
-  const [whatsappHidden, setWhatsappHidden] = useState(pathname === "/");
+  const [whatsappHidden, setWhatsappHidden] = useState(false);
   const [whatsappLift, setWhatsappLift] = useState(0);
 
   useEffect(() => {
-    setWhatsappHidden(pathname === "/");
+    setWhatsappHidden(false);
     setWhatsappLift(0);
   }, [pathname]);
 

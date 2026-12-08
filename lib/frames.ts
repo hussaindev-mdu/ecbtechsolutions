@@ -1,43 +1,27 @@
 import manifest from "@/public/frames-manifest.json";
 import { asset } from "./base-path";
 
-/** Frame data is read from /public/frames-manifest.json at build time. Never hard-code counts. */
-export type SequenceName = "pcb" | "line";
+/** Process frames: read from /public/frames-manifest.json, never hard-coded. */
 export type FrameSize = "desktop" | "mobile";
 
-export interface SequenceInfo {
-  count: number;
-  width: number;
-  height: number;
-  urls: string[];
-}
+const { pattern, thumbPattern, framesPerScene, scenes } = manifest.process;
 
-function formatPattern(pattern: string, size: FrameSize, index: number) {
-  return asset(pattern
-    .replace("{size}", size)
-    .replace(/\{index:(\d+)\}/, (_, pad: string) => String(index).padStart(Number(pad), "0"))
-    .replace("{index}", String(index)));
-}
-
-export function getSequence(name: SequenceName, size: FrameSize): SequenceInfo {
-  const seq = manifest[name];
-  const dims = seq.sizes[size];
-  const urls = Array.from({ length: seq.count }, (_, i) => formatPattern(seq.pattern, size, i + 1));
-  return { count: seq.count, width: dims.width, height: dims.height, urls };
-}
-
-export function firstFrame(name: SequenceName, size: FrameSize) {
-  return formatPattern(manifest[name].pattern, size, 1);
-}
-
-/** URL of a specific frame (1-based index), e.g. for photographic crops on other sections. */
-export function frameUrl(name: SequenceName, size: FrameSize, index: number) {
-  return formatPattern(manifest[name].pattern, size, index);
-}
-
-export function frameCount(name: SequenceName) {
-  return manifest[name].count;
-}
-
-export const finishedImage = asset(manifest.pcb.finished);
+export const FRAMES_PER_SCENE = framesPerScene;
+export const SCENE_COUNT = scenes;
 export const pageBackground = manifest.background;
+
+const fill = (tpl: string, scene: number, index: number, size?: FrameSize) =>
+  tpl
+    .replace("{size}", size ?? "")
+    .replace(/\{scene:(\d+)\}/, (_, pad: string) => String(scene).padStart(Number(pad), "0"))
+    .replace("{index}", String(index));
+
+/** URL of one frame. `scene` is 0-based, `frame` is 0-based. */
+export function sceneFrameUrl(scene: number, frame: number, size: FrameSize) {
+  return asset(fill(pattern, scene + 1, frame + 1, size));
+}
+
+/** Small preview image for a scene (0-based). */
+export function sceneThumbUrl(scene: number) {
+  return asset(fill(thumbPattern, scene + 1, 1));
+}

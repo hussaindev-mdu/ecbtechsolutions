@@ -21,7 +21,7 @@ export function EsdProducts() {
             <Reveal key={p.id} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
               <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
                 <figure
-                  className={`overflow-hidden rounded-lg bg-white ring-1 ring-white/10 shadow-[0_30px_80px_-30px_rgba(47,139,255,0.3)] ${
+                  className={`overflow-hidden rounded-lg bg-white ring-1 ring-hairline shadow-[0_30px_80px_-30px_var(--shadow-brand)] ${
                     Math.abs(p.width / p.height - 1) < 0.05 ? "mx-auto max-w-[26rem] lg:max-w-[30rem]" : ""
                   }`}
                 >

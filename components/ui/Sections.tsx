@@ -43,6 +43,7 @@ function Section({
 }) {
   return (
     <section
+      id={id}
       aria-labelledby={`${id}-title`}
       className={`border-t border-hairline py-24 md:py-32 ${tinted ? "bg-surface/40" : ""}`}
     >
@@ -86,7 +87,7 @@ export function FeatureCards({
             as="li"
             key={f.title}
             delay={(i % columns) * 0.05}
-            className="group relative flex flex-col overflow-hidden rounded-md border border-hairline bg-surface/70 p-6 transition-colors duration-500 ease-precise hover:border-hairline-strong md:p-7"
+            className="spot group relative flex flex-col overflow-hidden rounded-xl border border-hairline bg-surface/70 p-6 transition-colors duration-500 ease-precise hover:border-hairline-strong md:p-7"
           >
             <span
               aria-hidden

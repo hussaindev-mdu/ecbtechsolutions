@@ -136,3 +136,87 @@ export const sourcingFaq: FaqItem[] = [
     a: "Yes. With our turnkey option the parts go straight to our SMT line and you receive finished, inspected boards.",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Added from the client-approved reference content (cecapcb.com).     */
+/* CHECK BEFORE LAUNCH: confirm which documents we really provide.     */
+/* ------------------------------------------------------------------ */
+
+export const sourcingSnapshot = [
+  { value: "No MOQ", label: "Single-piece and partial-reel orders" },
+  { value: "24 hrs", label: "Line-by-line BOM quotation" },
+  { value: "100%", label: "Sourced to the MPN on your BOM" },
+  { value: "All", label: "Active, passive and electromechanical" },
+];
+
+export const sourcingNetwork: Feature[] = [
+  {
+    icon: "partner",
+    title: "Supplier network in China",
+    text: "Our established supplier network for active and passive parts, purchased to the exact MPN on your BOM.",
+  },
+  {
+    icon: "pin",
+    title: "India local channels",
+    text: "Parts that are faster or more economical to buy locally are sourced in India, saving duty and freight.",
+  },
+  {
+    icon: "chip",
+    title: "Obsolete & hard-to-find",
+    text: "End-of-life, NRND and allocated parts tracked down for legacy products, with extra inspection before use.",
+  },
+  {
+    icon: "connector",
+    title: "Consigned + sourced kits",
+    text: "Send the parts you already hold; we source the rest and combine everything into one kit for assembly.",
+  },
+];
+
+export const sourcingTraceability: Feature[] = [
+  {
+    icon: "file",
+    title: "Lot & date codes",
+    text: "Lot and date codes are recorded per line, so every build can be traced back to its parts.",
+  },
+  {
+    icon: "inspect",
+    title: "Incoming inspection",
+    text: "Markings, packaging and date codes are checked against your request before parts are accepted.",
+  },
+  {
+    icon: "check",
+    title: "RoHS / REACH declarations",
+    text: "Compliance declarations per line item on request, for export and regulated industries.",
+  },
+  {
+    icon: "bag",
+    title: "ESD & moisture-safe storage",
+    text: "Sensitive parts stay in ESD-safe, moisture-barrier packaging until they are used.",
+  },
+];
+
+export const sourcingIndustries: Feature[] = [
+  { tag: "R&D", title: "Prototype teams", text: "Small quantities without distributor minimums: single pieces and partial reels." },
+  { tag: "OEM", title: "Legacy products", text: "Products 10–15 years in production, kept running when parts go end-of-life." },
+  { tag: "Industrial", title: "Industrial automation", text: "Replacement parts for controller families that are still in service." },
+  { tag: "Contract manufacturers", title: "Other assemblers", text: "Hard-to-source lines on your customers' BOMs, delivered to your facility." },
+];
+
+export const sourcingFaqExtra: FaqItem[] = [
+  {
+    q: "Can you find obsolete or end-of-life parts?",
+    a: "Yes. We search for EOL, NRND and allocated parts and inspect them before use. Where a part cannot be found, we propose qualified alternates or a last-time buy.",
+  },
+  {
+    q: "Can you reduce my BOM cost?",
+    a: "Yes. We compare suppliers and suggest approved alternates that cut cost without changing how the board works. You approve every change.",
+  },
+  {
+    q: "How long does sourcing take?",
+    a: "Parts in stock usually arrive the same week. Allocated parts follow the manufacturer's lead time, and obsolete parts typically take 1–4 weeks depending on rarity.",
+  },
+  {
+    q: "Are quotes in INR?",
+    a: "Yes. Prices are in INR, with GST added at the applicable rate. Freight and duty are charged at actuals.",
+  },
+];

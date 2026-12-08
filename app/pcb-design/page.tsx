@@ -28,7 +28,7 @@ export default function PcbDesignPage() {
         enquiry="PCB Design"
         cta="Discuss your design"
         media={
-          <figure className="relative overflow-hidden rounded-lg ring-1 ring-white/10 shadow-[0_30px_80px_-30px_rgba(47,139,255,0.35)]">
+          <figure className="relative overflow-hidden rounded-lg ring-1 ring-hairline shadow-[0_30px_80px_-30px_var(--shadow-brand)]">
             {/* eslint-disable-next-line @next/next/no-img-element -- static image, served as-is */}
             <img
               src={asset("/images/pcb-design.jpg")}

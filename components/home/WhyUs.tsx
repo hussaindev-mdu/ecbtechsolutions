@@ -64,7 +64,7 @@ export function WhyUs() {
               as="li"
               key={p.title}
               delay={i * 0.06}
-              className="group relative overflow-hidden rounded-md border border-hairline bg-surface/70 p-6 transition-colors duration-500 ease-precise hover:border-hairline-strong md:p-7"
+              className="spot group relative overflow-hidden rounded-xl border border-hairline bg-surface/70 p-6 transition-colors duration-500 ease-precise hover:border-hairline-strong md:p-7"
             >
               <span aria-hidden className="bg-brand-gradient absolute inset-x-0 top-0 h-px opacity-70" />
               <p className="text-brand-gradient font-display text-[2.25rem] leading-none font-medium tracking-[-0.03em] md:text-[2.5rem]">
@@ -81,7 +81,7 @@ export function WhyUs() {
             <Reveal
               key={s.title}
               delay={0.1 + i * 0.06}
-              className="flex items-start gap-5 rounded-md border border-hairline p-6 md:p-7"
+              className="spot relative flex items-start gap-5 overflow-hidden rounded-xl border border-hairline p-6 md:p-7"
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-hairline-strong text-teal">
                 <Icon name={s.icon} size={22} />

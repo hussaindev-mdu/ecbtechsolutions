@@ -2,15 +2,15 @@
 
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { Reveal } from "@/components/ui/Reveal";
+import { siteConfig } from "@/lib/site-config";
 
-/**
- * PLACEHOLDER NUMBERS: replace every value below with real figures before launch.
- */
+/** Figures come from site-config.ts, so they always match the rest of the site. */
 const stats = [
-  { value: 10, suffix: "+", label: "Years in electronics" }, // PLACEHOLDER
-  { value: 500, suffix: "+", label: "Board designs assembled" }, // PLACEHOLDER
-  { value: 2, suffix: "M+", label: "Components placed per month" }, // PLACEHOLDER
-  { value: 150, suffix: "+", label: "Clients served" }, // PLACEHOLDER
+  { value: siteConfig.experienceYears, suffix: "+", label: "Years of industry experience" },
+  { value: siteConfig.cities.length, suffix: "", label: "Cities served" },
+  { value: siteConfig.certifications.length, suffix: "", label: "Quality certifications" },
+  { value: 24, suffix: "h", label: "Quotation turnaround" },
 ];
 
 function CountUp({ value, suffix }: { value: number; suffix: string }) {
@@ -44,11 +44,12 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
 
 export function NumbersBand() {
   return (
-    <section aria-label="Company figures" className="border-y border-hairline bg-surface/40">
+    <section aria-label="Company figures" className="border-y border-hairline bg-surface/60">
       <dl className="container-x grid grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <div
+          <Reveal
             key={s.label}
+            delay={i * 0.06}
             className={[
               "flex flex-col-reverse gap-3 border-hairline py-12 md:py-16",
               i % 2 === 1 ? "border-l pl-6 md:pl-10" : "",
@@ -57,14 +58,14 @@ export function NumbersBand() {
             ].join(" ")}
           >
             <dt className="label text-muted">{s.label}</dt>
-            <dd className="font-mono text-4xl font-light tracking-tight text-accent md:text-5xl">
+            <dd className="text-brand-gradient font-display text-[2.75rem] leading-none font-medium tracking-[-0.03em] md:text-[3.5rem]">
               <CountUp value={s.value} suffix={s.suffix} />
               <span className="sr-only">
                 {s.value}
                 {s.suffix}
               </span>
             </dd>
-          </div>
+          </Reveal>
         ))}
       </dl>
     </section>

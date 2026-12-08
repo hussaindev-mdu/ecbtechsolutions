@@ -20,7 +20,7 @@ export function ConsumableProducts() {
           {consumables.map((p, i) => (
             <Reveal key={p.id} className="grid gap-8 lg:grid-cols-12 lg:gap-14">
               <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                <figure className="overflow-hidden rounded-lg bg-white ring-1 ring-white/10 shadow-[0_30px_80px_-30px_rgba(47,139,255,0.3)]">
+                <figure className="overflow-hidden rounded-lg bg-white ring-1 ring-hairline shadow-[0_30px_80px_-30px_var(--shadow-brand)]">
                   {/* eslint-disable-next-line @next/next/no-img-element -- static image, served as-is */}
                   <img
                     src={asset(p.image)}

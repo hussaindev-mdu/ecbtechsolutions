@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* --color-bg is sampled from the border of PCB frame 1 so sequences have no visible edges. */
+  /* --color-bg (dark) is sampled from the border of PCB frame 1 so sequences have no visible edges. */
   --color-bg: #020914;
   --color-surface: #0e1624;
   --color-surface-2: #131e30;
@@ -10,11 +10,11 @@
   --color-ink: rgb(255 255 255 / 0.92);
   --color-body: rgb(255 255 255 / 0.65);
   --color-muted: rgb(255 255 255 / 0.46);
-  --color-accent: #2f8bff;
-  --color-accent-strong: #1f6fe0;
+  /* Brand colours sampled from the EMS logo: azure #0190f8 and teal #02b8ac. */
+  --color-accent: #0190f8;
+  --color-accent-strong: #0072d6;
+  --color-teal: #02b8ac;
   --color-success: #1fa35b;
-  /* Brand teal from the EMS logo; paired with the accent blue for the brand gradient. */
-  --color-teal: #19c2a3;
   --color-danger: #ff7b7b;
   --color-whatsapp: #25d366;
 
@@ -25,10 +25,67 @@
   --ease-precise: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * Themes. Dark is the default; the light theme overrides the same tokens, so every utility
+ * (bg-bg, text-ink, border-hairline…) follows automatically.
+ * A `data-theme="dark"` wrapper creates a "dark island" that stays dark inside the light theme
+ * (used for the cinematic hero and photo cards).
+ */
+:root,
+[data-theme="dark"] {
+  --color-bg: #020914;
+  --color-surface: #0e1624;
+  --color-surface-2: #131e30;
+  --color-hairline: rgb(255 255 255 / 0.09);
+  --color-hairline-strong: rgb(255 255 255 / 0.16);
+  --color-ink: rgb(255 255 255 / 0.92);
+  --color-body: rgb(255 255 255 / 0.65);
+  --color-muted: rgb(255 255 255 / 0.46);
+  --color-accent: #0190f8;
+  --color-accent-strong: #0072d6;
+  --color-teal: #02b8ac;
+  --color-success: #1fa35b;
+  --color-danger: #ff7b7b;
+  --brand-from: #0190f8;
+  --brand-to: #02b8ac;
+  --glow-a: rgb(1 144 248 / 0.1);
+  --glow-b: rgb(2 184 172 / 0.07);
+  --map-filter: grayscale(1) invert(0.9) hue-rotate(185deg) brightness(0.95) contrast(0.9);
+  --shadow-brand: rgb(1 144 248 / 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --color-bg: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #eaf0f7;
+  --color-hairline: rgb(11 20 36 / 0.1);
+  --color-hairline-strong: rgb(11 20 36 / 0.18);
+  --color-ink: #0b1424;
+  --color-body: rgb(11 20 36 / 0.72);
+  --color-muted: rgb(11 20 36 / 0.55);
+  --color-accent: #0069c2;
+  --color-accent-strong: #00539b;
+  --color-teal: #00796e;
+  --color-success: #0f8a4a;
+  --color-danger: #c43b3b;
+  --brand-from: #0a78d6;
+  --brand-to: #02a89c;
+  --glow-a: rgb(1 144 248 / 0.09);
+  --glow-b: rgb(2 184 172 / 0.09);
+  --map-filter: grayscale(0.15) contrast(0.95);
+  --shadow-brand: rgb(0 105 194 / 0.28);
+  color-scheme: light;
+}
+
+/* Text colour follows the theme, including inside dark islands. */
+[data-theme] {
+  color: var(--color-body);
+}
+
 @layer base {
   html {
     background: var(--color-bg);
-    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -65,20 +122,24 @@
     border-radius: 2px;
   }
   ::selection {
-    background: rgb(47 139 255 / 0.35);
-    color: #fff;
+    background: rgb(1 144 248 / 0.35);
+    color: inherit;
   }
 }
 
 /* Brand gradient (logo blue -> teal). Use sparingly: key figures and hairlines only. */
 @utility text-brand-gradient {
-  background-image: linear-gradient(100deg, #2f8bff 0%, #19c2a3 100%);
+  background-image: linear-gradient(100deg, var(--brand-from) 0%, var(--brand-to) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 @utility bg-brand-gradient {
-  background-image: linear-gradient(90deg, #2f8bff 0%, #19c2a3 100%);
+  background-image: linear-gradient(90deg, var(--brand-from) 0%, var(--brand-to) 100%);
+}
+/* Primary button gradient: slightly deeper ends so white text keeps strong contrast. */
+@utility bg-brand-button {
+  background-image: linear-gradient(100deg, #0b66cc 0%, #077f78 100%);
 }
 
 /* Small uppercase mono labels with wide tracking */
@@ -100,41 +161,6 @@
   }
   @media (width >= 80rem) {
     padding-inline: 3rem;
-  }
-}
-
-/* Geometry of the portrait "band" that ScrollSequence draws frames into. */
-.seq-sticky {
-  --band-top: calc(4rem + 6svh);
-  /* --frame-w is set only in "contain" mode, so frames never exceed their native pixel width */
-  --band-w: min(100vw, var(--frame-w, 100vw), calc(50svh * var(--band-aspect, 1.25)));
-  --band-h: calc(var(--band-w) / var(--band-aspect, 1.25));
-  --band-bottom: calc(var(--band-top) + var(--band-h));
-}
-
-/* "contain" fit: whole frame, centred, at most its native size (no zoom, no crop). */
-.seq-contain {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(100%, var(--frame-w), calc(100svh * var(--frame-aspect)));
-  aspect-ratio: var(--frame-aspect);
-}
-@media (orientation: portrait) {
-  .seq-contain {
-    top: var(--band-top);
-    transform: translateX(-50%);
-    width: var(--band-w);
-  }
-}
-
-@keyframes hint {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
   }
 }
 
@@ -176,6 +202,506 @@
 /* Very subtle brand-colour wash that breaks up flat dark sections. */
 .section-glow {
   background-image:
-    radial-gradient(60rem 28rem at 12% -8%, rgb(47 139 255 / 0.1), transparent 60%),
-    radial-gradient(50rem 26rem at 95% 108%, rgb(25 194 163 / 0.07), transparent 60%);
+    radial-gradient(60rem 28rem at 12% -8%, var(--glow-a), transparent 60%),
+    radial-gradient(50rem 26rem at 95% 108%, var(--glow-b), transparent 60%);
+}
+
+/* Theme-specific images: show one or the other. Until the client supplies light/dark variants,
+   both point at the same file. */
+.themed-img-light {
+  display: none;
+}
+[data-theme="light"] .themed-img-light {
+  display: inline-block;
+}
+[data-theme="light"] .themed-img-dark {
+  display: none;
+}
+
+@keyframes reach-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Soft edges so the light studio photo blends into the page background. */
+.feather {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3D theme switch                                                     */
+/* ------------------------------------------------------------------ */
+.ts {
+  --ts-w: 50px;
+  --ts-h: 26px;
+  --ts-knob: 20px;
+  --ts-pad: 3px;
+  position: relative;
+  display: inline-block;
+  width: var(--ts-w);
+  height: var(--ts-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  cursor: pointer;
+  perspective: 130px;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.ts.ts-sm {
+  transform: scale(0.92);
+  transform-origin: right center;
+}
+.ts-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #08142b 0%, #0d2147 100%);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    0 0 0 1px rgb(255 255 255 / 0.1);
+  transition: background 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s;
+}
+[data-theme="light"] .ts-track {
+  background: linear-gradient(180deg, #6cc3ff 0%, #bfe6ff 100%);
+  box-shadow:
+    inset 0 2px 5px rgb(11 60 110 / 0.35),
+    inset 0 -1px 0 rgb(255 255 255 / 0.5),
+    0 0 0 1px rgb(11 20 36 / 0.14);
+}
+.ts:hover .ts-track {
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.5),
+    0 0 0 1px var(--color-accent),
+    0 0 18px -4px var(--shadow-brand);
+}
+.ts:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Scenery */
+.ts-stars,
+.ts-clouds {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ts-stars i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px 1px rgb(255 255 255 / 0.7);
+}
+.ts-stars i:nth-child(1) { right: 10px; top: 6px; }
+.ts-stars i:nth-child(2) { right: 16px; top: 16px; width: 1.5px; height: 1.5px; }
+.ts-stars i:nth-child(3) { right: 23px; top: 9px; width: 1.5px; height: 1.5px; }
+.ts-stars i:nth-child(4) { right: 6px; top: 17px; width: 1.5px; height: 1.5px; }
+.ts-clouds { opacity: 0; transform: translateX(-10px); }
+.ts-clouds i {
+  position: absolute;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+}
+.ts-clouds i:nth-child(1) { left: 8px; bottom: 5px; width: 13px; }
+.ts-clouds i:nth-child(2) { left: 14px; bottom: 9px; width: 9px; opacity: 0.8; }
+[data-theme="light"] .ts-stars { opacity: 0; transform: translateX(10px); }
+[data-theme="light"] .ts-clouds { opacity: 1; transform: none; }
+
+/* Knob: three nested layers so each motion (slide / lift / flip) animates independently in 3D */
+.ts-mover,
+.ts-lift,
+.ts-knob {
+  transform-style: preserve-3d;
+}
+.ts-mover {
+  position: absolute;
+  top: var(--ts-pad);
+  left: var(--ts-pad);
+  width: var(--ts-knob);
+  height: var(--ts-knob);
+  transform: translateX(0);
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+}
+[data-theme="light"] .ts-mover {
+  transform: translateX(calc(var(--ts-w) - var(--ts-knob) - var(--ts-pad) * 2));
+}
+.ts-lift,
+.ts-knob {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Lift toward the viewer while flipping */
+.ts[data-flip] .ts-lift {
+  animation: ts-lift 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+}
+@keyframes ts-lift {
+  0%,
+  100% {
+    transform: translateZ(0) scale(1);
+  }
+  45% {
+    transform: translateZ(20px) scale(1.04);
+  }
+}
+/* Flip: moon face (back) in dark, sun face (front) in light */
+.ts-knob {
+  transform: rotateY(180deg);
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+}
+[data-theme="light"] .ts-knob {
+  transform: rotateY(360deg);
+}
+.ts-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* Sun: warm disc, bright core, and a ring of 8 rays that slowly rotates */
+.ts-sun {
+  transform: rotateY(0deg);
+  background: radial-gradient(circle at 35% 30%, #fff6c4 0%, #ffe07a 55%, #ffc233 100%);
+  box-shadow:
+    inset -2px -3px 5px rgb(190 100 0 / 0.35),
+    inset 2px 2px 4px rgb(255 255 255 / 0.65),
+    0 0 14px 3px rgb(255 190 40 / 0.6),
+    0 3px 6px rgb(0 0 0 / 0.3);
+}
+.ts-sun::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #f5a000 0 13deg, transparent 13deg 45deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 50%, #000 52% 86%, transparent 88%);
+  mask: radial-gradient(circle, transparent 0 50%, #000 52% 86%, transparent 88%);
+  animation: ts-sun-spin 14s linear infinite;
+}
+.ts-sun::after {
+  content: "";
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fffbe0 0%, #ffd23a 50%, #ff9f0a 100%);
+  box-shadow: 0 0 6px 1px rgb(255 170 0 / 0.75);
+}
+@keyframes ts-sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ts-moon {
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 35% 30%, #f4f7fd 0%, #c3cde0 60%, #8f9db9 100%);
+  box-shadow:
+    inset -3px -4px 6px rgb(0 0 0 / 0.28),
+    inset 2px 2px 4px rgb(255 255 255 / 0.55),
+    0 3px 6px rgb(0 0 0 / 0.45);
+}
+.ts-moon i {
+  position: absolute;
+  border-radius: 50%;
+  background: #8493b0;
+}
+.ts-moon i:nth-child(1) { left: 20%; top: 26%; width: 22%; height: 22%; opacity: 0.55; }
+.ts-moon i:nth-child(2) { left: 52%; top: 52%; width: 26%; height: 26%; opacity: 0.45; }
+.ts-moon i:nth-child(3) { left: 55%; top: 22%; width: 12%; height: 12%; opacity: 0.5; }
+
+/* Page colours cross-fade briefly while the theme changes (the switch itself is excluded so its flip keeps its own timing) */
+html.theme-anim,
+html.theme-anim :not(.ts):not(.ts *),
+html.theme-anim :not(.ts):not(.ts *)::before,
+html.theme-anim :not(.ts):not(.ts *)::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 0.5s !important;
+  transition-timing-function: ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-mover,
+  .ts-knob,
+  .ts-track,
+  .ts-stars,
+  .ts-clouds {
+    transition-duration: 0.01ms !important;
+  }
+  .ts[data-flip] .ts-lift {
+    animation: none;
+  }
+  .ts-sun::before {
+    animation: none;
+  }
+  html.theme-anim,
+  html.theme-anim :not(.ts):not(.ts *),
+  html.theme-anim :not(.ts):not(.ts *)::before,
+  html.theme-anim :not(.ts):not(.ts *)::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Process viewer                                                      */
+/* ------------------------------------------------------------------ */
+.pv-zoom {
+  animation: pv-zoom 9s ease-out forwards;
+}
+@keyframes pv-zoom {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.09) translate(var(--pv-x, 0), var(--pv-y, 0));
+  }
+}
+.pv-leave {
+  animation: pv-leave 0.9s ease forwards;
+}
+@keyframes pv-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.pv-progress {
+  animation-name: pv-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes pv-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pv-dot {
+  animation: pv-dot 1.6s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(2, 184, 172, 0.6);
+}
+@keyframes pv-dot {
+  0% { box-shadow: 0 0 0 0 rgba(2, 184, 172, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(2, 184, 172, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(2, 184, 172, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-dot, .pv-zoom { animation: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Premium polish                                                       */
+/* ------------------------------------------------------------------ */
+/* Cursor-following spotlight on cards (pointer position set by SpotlightEffect). */
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow-spot, rgb(1 144 248 / 0.16)), transparent 60%);
+}
+.spot:hover::before {
+  opacity: 1;
+}
+[data-theme="light"] .spot {
+  --glow-spot: rgb(1 144 248 / 0.12);
+}
+.spot {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset;
+}
+.spot:hover {
+  box-shadow: 0 24px 60px -28px var(--shadow-brand);
+}
+
+/*
+ * 3D chip buttons. The chip images are real 3D renders made in Blender (assets/chip/render-chip.py):
+ * an IC package with beveled epoxy body, metal pins and a pin-1 dimple, rendered top-down at 2x.
+ * They are used as a 9-slice `border-image`: the 22px end caps stay fixed, the pins along the top and
+ * bottom repeat as whole pins (`round`), so the chip fits any button width without distortion.
+ * Image layout (CSS px): 132 x 62 = caps 22 + middle 88 (8 pins at 11px pitch); pins 7px top/bottom.
+ * On hover the image swaps to the "powered" render with glowing teal pins.
+ */
+.chip {
+  margin-block: 7px;
+  border-style: solid;
+  border-width: 0;
+  border-image-slice: 26 44 fill;
+  border-image-width: 13px 22px;
+  border-image-outset: 7px 0;
+  border-image-repeat: round stretch;
+  background-color: transparent;
+  color: #fff;
+  transition: filter 0.35s ease, transform 0.3s var(--ease-precise);
+}
+.chip-primary {
+  border-image-source: url("../assets/chip/chip-primary-0.png");
+  /* Off-screen copy preloads the hover image so it never flickers in. */
+  background: url("../assets/chip/chip-primary-1.png") no-repeat -9999px -9999px;
+  filter: drop-shadow(0 10px 16px var(--shadow-brand));
+}
+.chip-primary:hover,
+.chip-primary:focus-visible {
+  border-image-source: url("../assets/chip/chip-primary-1.png");
+}
+.chip-secondary {
+  border-image-source: url("../assets/chip/chip-secondary-0.png");
+  background: url("../assets/chip/chip-secondary-1.png") no-repeat -9999px -9999px;
+  filter: drop-shadow(0 10px 16px rgb(2 9 20 / 0.35));
+}
+.chip-secondary:hover,
+.chip-secondary:focus-visible {
+  border-image-source: url("../assets/chip/chip-secondary-1.png");
+}
+
+/* Light theme: its own renders. Darker pins, a deeper teal "powered" glow, a white ceramic secondary chip
+   with dark text, and softer shadows that suit a light page. */
+[data-theme="light"] .chip-primary {
+  border-image-source: url("../assets/chip/chip-primary-light-0.png");
+  background: url("../assets/chip/chip-primary-light-1.png") no-repeat -9999px -9999px;
+  filter: drop-shadow(0 8px 12px rgb(11 102 204 / 0.22));
+}
+[data-theme="light"] .chip-primary:hover,
+[data-theme="light"] .chip-primary:focus-visible {
+  border-image-source: url("../assets/chip/chip-primary-light-1.png");
+}
+[data-theme="light"] .chip-secondary {
+  border-image-source: url("../assets/chip/chip-secondary-light-0.png");
+  background: url("../assets/chip/chip-secondary-light-1.png") no-repeat -9999px -9999px;
+  color: var(--color-ink);
+  filter: drop-shadow(0 6px 10px rgb(11 20 36 / 0.12));
+}
+[data-theme="light"] .chip-secondary:hover,
+[data-theme="light"] .chip-secondary:focus-visible {
+  border-image-source: url("../assets/chip/chip-secondary-light-1.png");
+}
+[data-theme="light"] .chip:hover,
+[data-theme="light"] .chip:focus-visible {
+  filter: drop-shadow(0 10px 14px rgb(11 102 204 / 0.22)) drop-shadow(0 0 6px rgb(0 163 150 / 0.35));
+}
+.chip:hover,
+.chip:focus-visible {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 12px 18px var(--shadow-brand)) drop-shadow(0 0 10px rgb(2 214 198 / 0.45));
+}
+.chip:active {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip, .chip:hover { transition: none; transform: none; }
+}
+
+/* Hero ambience. */
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.hero-orb-a {
+  width: 34rem;
+  height: 34rem;
+  left: -8rem;
+  top: -6rem;
+  background: var(--glow-a);
+  animation: orb-a 18s ease-in-out infinite alternate;
+}
+.hero-orb-b {
+  width: 28rem;
+  height: 28rem;
+  right: -6rem;
+  top: 2rem;
+  background: var(--glow-b);
+  animation: orb-b 22s ease-in-out infinite alternate;
+}
+@keyframes orb-a {
+  to { transform: translate(6rem, 3rem) scale(1.15); }
+}
+@keyframes orb-b {
+  to { transform: translate(-5rem, 4rem) scale(1.1); }
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--color-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--color-hairline) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.45;
+  mask-image: radial-gradient(ellipse at 30% 20%, #000 0%, transparent 65%);
+}
+
+/* Certification marquee. */
+.marquee-track {
+  animation: marquee 50s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Fine film grain for depth in the dark theme. */
+:root:not([data-theme="light"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb, .marquee-track { animation: none; }
+}
+
+/* PCB animations: current flow, via blink, divider chip LED. */
+.cp-flow {
+  animation: cp-flow 6s linear infinite;
+}
+@keyframes cp-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.cp-via {
+  opacity: 0;
+  animation: cp-via 3.85s ease-in-out infinite;
+}
+@keyframes cp-via {
+  0%, 70%, 100% { opacity: 0; }
+  80% { opacity: 0.9; }
+}
+.td-led {
+  animation: td-led 2.4s ease-in-out 2s infinite;
+}
+@keyframes td-led {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px var(--brand-to)); }
+  50% { opacity: 0.35; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-live { display: none; }
+  .td-led { animation: none; }
 }

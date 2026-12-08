@@ -22,3 +22,18 @@ export function useMediaQuery(query: string): boolean | null {
 
 export const usePrefersReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");
 export const useIsMobile = () => useMediaQuery("(max-width: 767px)");
+
+/** Current theme ("dark" | "light"); `null` until known on the client. Updates live when the theme is switched. */
+function subscribeTheme(cb: () => void) {
+  const mo = new MutationObserver(cb);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => mo.disconnect();
+}
+
+export function useTheme(): "dark" | "light" | null {
+  return useSyncExternalStore(
+    subscribeTheme,
+    () => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"),
+    () => null,
+  );
+}

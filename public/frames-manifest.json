@@ -1,35 +1,15 @@
 {
-  "pcb": {
-    "count": 94,
-    "fps": 24,
-    "note": "WebP from the cleaned master JPGs (frames-master/). Desktop: source resolution, q92. Mobile: 960px, q88. Folder is versioned for cache busting.",
-    "pattern": "/frames-v3/pcb/{size}/frame-{index:04}.webp",
+  "process": {
+    "version": "process-v1",
+    "note": "13 scenes x 6 frames, taken from the process video. Watermark removed. Folder is versioned: use a new folder name (process-v2, ...) whenever frames change, so browsers never show stale images.",
+    "scenes": 13,
+    "framesPerScene": 6,
+    "pattern": "/process-v1/{size}/s{scene:02}-{index}.webp",
+    "thumbPattern": "/process-v1/thumb/s{scene:02}.webp",
     "sizes": {
-      "desktop": {
-        "width": 1920,
-        "height": 1080
-      },
-      "mobile": {
-        "width": 960,
-        "height": 540
-      }
-    },
-    "finished": "/finished.png"
-  },
-  "line": {
-    "count": 360,
-    "fps": 12,
-    "note": "Every other frame of the 720 master JPGs (frames-master/), WebP. Desktop: source resolution, q92. Mobile: 960px, q88. Folder is versioned for cache busting.",
-    "pattern": "/frames-v3/line/{size}/frame-{index:04}.webp",
-    "sizes": {
-      "desktop": {
-        "width": 1280,
-        "height": 720
-      },
-      "mobile": {
-        "width": 960,
-        "height": 540
-      }
+      "desktop": { "width": 1920, "height": 1080, "quality": 86 },
+      "mobile": { "width": 960, "height": 540, "quality": 84 },
+      "thumb": { "width": 560, "height": 315, "quality": 80 }
     }
   },
   "background": "#020914"

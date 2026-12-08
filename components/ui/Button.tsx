@@ -8,9 +8,10 @@ const base =
   "group/btn relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap font-medium text-[0.9375rem] leading-none transition-[background-color,border-color,color,transform] duration-300 ease-precise select-none disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "h-12 px-6 rounded-[3px] bg-accent text-white hover:bg-accent-strong active:translate-y-px",
+  primary:
+    "chip chip-primary h-12 px-7",
   secondary:
-    "h-12 px-6 rounded-[3px] border border-hairline-strong text-ink hover:border-accent hover:text-white active:translate-y-px",
+    "chip chip-secondary h-12 px-7",
   ghost: "h-10 px-0 text-ink hover:text-accent",
 };
 

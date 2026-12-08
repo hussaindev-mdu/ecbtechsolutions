@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AnimatedHeading } from "./AnimatedHeading";
 import { Reveal } from "./Reveal";
 
 export function SectionHeader({
@@ -17,12 +18,12 @@ export function SectionHeader({
   return (
     <Reveal className={`max-w-2xl ${className}`}>
       <p className="label flex items-center gap-3 text-accent">
-        <span aria-hidden className="h-px w-6 bg-accent" />
+        <span aria-hidden className="bg-brand-gradient h-px w-10" />
         {label}
       </p>
-      <h2 id={id} className="mt-5 text-[2rem] leading-[1.08] font-medium md:text-[2.75rem]">
+      <AnimatedHeading id={id} className="mt-5 text-[2.125rem] leading-[1.05] font-medium tracking-[-0.025em] md:text-[clamp(2.75rem,3.6vw,3.5rem)]">
         {title}
-      </h2>
+      </AnimatedHeading>
       {intro && <p className="mt-5 max-w-xl text-base leading-relaxed md:text-lg">{intro}</p>}
     </Reveal>
   );

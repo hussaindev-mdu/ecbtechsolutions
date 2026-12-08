@@ -49,7 +49,7 @@ const fieldBase =
   "block w-full rounded-[3px] border bg-bg/60 px-4 text-[0.9375rem] text-ink placeholder:text-muted transition-colors duration-300 focus:border-accent focus:outline-none focus-visible:outline-none";
 
 function fieldClass(invalid: boolean) {
-  return `${fieldBase} ${invalid ? "border-danger" : "border-hairline-strong hover:border-white/30"}`;
+  return `${fieldBase} ${invalid ? "border-danger" : "border-hairline-strong hover:border-muted"}`;
 }
 
 function isEnquiry(v: string | null): v is EnquiryType {

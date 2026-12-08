@@ -3,7 +3,10 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/ui/Footer";
 import { FloatingUiProvider } from "@/components/ui/FloatingUi";
 import { Nav } from "@/components/ui/Nav";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { SpotlightEffect } from "@/components/ui/SpotlightEffect";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ProcessViewerProvider } from "@/components/process/ProcessViewerProvider";
 import { pageBackground } from "@/lib/frames";
 import { publicEmail, siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -72,21 +75,32 @@ function LocalBusinessJsonLd() {
   );
 }
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ems-theme");if(t!=="light"&&t!=="dark"){t="dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en-IN"
       data-scroll-behavior="smooth"
+      data-theme="dark"
       // Browser extensions (Grammarly, translators, dark-mode tools) often add attributes here before React loads.
       suppressHydrationWarning
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
+      <head>
+        {/* Apply the saved theme before first paint (no flash). Dark is the default. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-svh" suppressHydrationWarning>
         <FloatingUiProvider>
-          <Nav />
-          <main id="main">{children}</main>
-          <Footer />
-          <WhatsAppButton />
+          <ProcessViewerProvider>
+            <ScrollProgress />
+            <SpotlightEffect />
+            <Nav />
+            <main id="main">{children}</main>
+            <Footer />
+            <WhatsAppButton />
+          </ProcessViewerProvider>
         </FloatingUiProvider>
         <LocalBusinessJsonLd />
       </body>

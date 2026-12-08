@@ -9,6 +9,11 @@ import {
   engagementModels,
   quoteChecklist,
   sourcingFaq,
+  sourcingFaqExtra,
+  sourcingIndustries,
+  sourcingNetwork,
+  sourcingSnapshot,
+  sourcingTraceability,
   sourcingProcess,
   sourcingQuality,
   sourcingTypes,
@@ -36,11 +41,12 @@ export default function ComponentSourcingPage() {
         intro="Active and passive components, sourced to the manufacturer part numbers on your BOM. Send your BOM and get a line-by-line quotation within 24 hours. No minimum order."
         enquiry="Electronic Components"
         cta="Send your BOM for a quote"
+        stats={sourcingSnapshot}
       />
 
       <section aria-label="Electronic components we source" className="pb-24 md:pb-32">
         <Reveal className="container-x">
-          <figure className="overflow-hidden rounded-lg bg-white ring-1 ring-white/10 shadow-[0_30px_80px_-30px_rgba(47,139,255,0.35)]">
+          <figure className="overflow-hidden rounded-lg bg-white ring-1 ring-hairline shadow-[0_30px_80px_-30px_var(--shadow-brand)]">
             {/* eslint-disable-next-line @next/next/no-img-element -- static image, served as-is */}
             <img
               src={asset("/images/component-sourcing.jpg")}
@@ -63,6 +69,16 @@ export default function ComponentSourcingPage() {
         columns={2}
       />
 
+      <FeatureCards
+        id="sourcing-network"
+        label="Our sourcing network"
+        title="Where your parts come from."
+        intro="Different channels for different parts, chosen line by line for price, lead time and risk."
+        items={sourcingNetwork}
+        columns={4}
+        tinted
+      />
+
       <ComponentsSection />
 
       <ProcessSteps
@@ -76,6 +92,24 @@ export default function ComponentSourcingPage() {
             Send your BOM
           </QuoteLink>
         }
+      />
+
+      <FeatureCards
+        id="sourcing-traceability"
+        label="Quality & traceability"
+        title="Every part accounted for."
+        intro="Checks and records that scale with what your application needs."
+        items={sourcingTraceability}
+        columns={4}
+      />
+
+      <FeatureCards
+        id="sourcing-industries"
+        label="Who we source for"
+        title="From one prototype to legacy production."
+        items={sourcingIndustries}
+        columns={4}
+        tinted
       />
 
       <FeatureCards
@@ -108,7 +142,7 @@ export default function ComponentSourcingPage() {
         }
       />
 
-      <Faq id="sourcing-faq" title="Component sourcing questions, answered." items={sourcingFaq} />
+      <Faq id="sourcing-faq" title="Component sourcing questions, answered." items={[...sourcingFaq, ...sourcingFaqExtra]} />
       <ContactSection defaultEnquiry="Electronic Components" />
     </>
   );

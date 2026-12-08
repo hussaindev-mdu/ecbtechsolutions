@@ -31,7 +31,7 @@ export default function PcbFabricationPage() {
 
       <section aria-label="How a PCB is fabricated" className="pb-24 md:pb-32">
         <Reveal className="container-x">
-          <figure className="overflow-hidden rounded-lg ring-1 ring-white/10 shadow-[0_30px_80px_-30px_rgba(47,139,255,0.35)]">
+          <figure className="overflow-hidden rounded-lg ring-1 ring-hairline shadow-[0_30px_80px_-30px_var(--shadow-brand)]">
             {/* eslint-disable-next-line @next/next/no-img-element -- static image, served as-is */}
             <img
               src={asset("/images/pcb-fabrication.jpg")}

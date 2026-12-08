@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { Certifications } from "@/components/home/Certifications";
-import { Hero } from "@/components/home/Hero";
-import { LineHero } from "@/components/home/LineHero";
+import { TrustMarquee } from "@/components/home/TrustMarquee";
+import { HomeHero } from "@/components/home/HomeHero";
 import { Industries } from "@/components/home/Industries";
 import { NumbersBand } from "@/components/home/NumbersBand";
+import { Presence } from "@/components/home/Presence";
+import { ProcessOverview } from "@/components/home/ProcessOverview";
 import { Services } from "@/components/home/Services";
 import { Testimonials } from "@/components/home/Testimonials";
 import { WhyUs } from "@/components/home/WhyUs";
-import { StaticProcess } from "@/components/process/StaticProcess";
+import { TraceDivider } from "@/components/ui/TraceDivider";
 import { siteConfig } from "@/lib/site-config";
-
-/**
- * Which scroll sequence the home hero uses.
- * "line": SMT line flythrough with process captions (current).
- * "pcb":  PCB assembly sequence ending on the finished board (hidden for now).
- */
-const HOME_HERO: "line" | "pcb" = "line";
 
 export const metadata: Metadata = {
   title: "EMS Solutions India | PCB Assembly, Electronic Components & ESD Products in Coimbatore",
@@ -34,20 +29,19 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {HOME_HERO === "line" ? (
-        <>
-          <LineHero />
-          <StaticProcess />
-        </>
-      ) : (
-        <Hero />
-      )}
+      <HomeHero />
+      <TrustMarquee />
+      <ProcessOverview />
+      <TraceDivider />
       <Services />
       <WhyUs />
+      {siteConfig.show.stats && <NumbersBand />}
+      <Presence />
+      <TraceDivider />
       <Certifications />
       <Industries />
-      {siteConfig.show.stats && <NumbersBand />}
       {siteConfig.show.testimonials && <Testimonials />}
+      <TraceDivider />
       <ContactSection />
     </>
   );

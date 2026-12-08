@@ -25,22 +25,21 @@ app/
   layout.tsx               Fonts, nav, footer, WhatsApp button, LocalBusiness JSON-LD
   sitemap.ts, robots.ts, icon.svg, **/opengraph-image.tsx
 components/
-  scroll-sequence/         <ScrollSequence/>, frame loader, useRangeFade
-  home/                    Home hero (LineHero; Hero = hidden PCB version) and home sections
-  process/                 Line flythrough with captions and stepper (used by the home hero)
+  home/                    Home hero (static), process overview tiles, other home sections
+  process/                 Click-to-open process viewer (13 scenes), provider and trigger buttons
   pcb/                     PCB assembly page sections
   products/                Components and ESD category grids
   contact/                 Contact section, form, map
   ui/                      Nav, footer, buttons, icons, WhatsApp button, shared bits
 lib/
   site-config.ts           Company name, phone, WhatsApp, email, address, map, socials
-  process-steps.ts         Process captions and their scroll ranges
+  process-scenes.ts        The 13 process scenes (id, title, caption)
   frames.ts                Reads public/frames-manifest.json
   contact-schema.ts        Shared zod schema (client + server)
 public/
-  frames-v3/{pcb,line}/{desktop,mobile}/frame-XXXX.webp  Frames served by the site (WebP)
+  process-v1/{desktop,mobile,thumb}/sNN-I.webp  Process frames (13 scenes x 6 frames)
   frames-manifest.json     Frame counts, filename patterns, sizes (source of truth)
-  finished.png   Original still of the finished board (hidden PCB hero)
+  images/hero-line-{dark,light}.webp  Home hero images per theme
 assets/og/                 Base photos for the generated Open Graph images
 ```
 
@@ -56,29 +55,30 @@ Search the code for `PLACEHOLDER`. You need to replace:
 
 To use a logo instead of the text wordmark, put the file in `public/` and set `logo: "/logo.svg"` in `site-config.ts`.
 
-## Scroll sequences
+## Process viewer
 
-`<ScrollSequence sequence="pcb" | "line" scrollLength={vh} finalImage? portrait? focusX?>` pins a full-viewport canvas for `scrollLength` vh of scrolling and maps scroll progress to a frame index. Frame counts and paths always come from `public/frames-manifest.json`. Never hard-code them.
+The home hero is static. The process is shown only when a visitor clicks **See our process** (hero, PCB assembly page, footer, or a tile in the "From design to dispatch" section), or opens `/#process`. Scrolling never opens it.
 
-- It loads frames only on the page that renders the sequence. The first frame is loaded first, then the rest nearest-first, in the direction of scroll.
-- Frames are fetched as compressed blobs and decoded with `createImageBitmap`. Only a memory-budgeted window of frames around the current position is kept decoded (about 160 MB on desktop, 56 MB on mobile), so scrubbing stays smooth without exhausting memory on phones.
-- Frames are the original exports (PCB 1920×1080 JPG, line 1280×720 JPG, all 720 line frames) and are drawn one whole frame at a time, never blended, so nothing reduces their quality. The manifest's `desktop` and `mobile` entries both point at the same files; to serve a lighter set to phones later, add a separate folder and point `mobile` at it. In portrait viewports the frames are drawn into a band at the top (`portrait.aspect`, `portrait.focusX`) and the text sits below it.
-- Overlays read progress with `useSequenceProgress()`. `useRangeFade(progress, start, end)` gives an overlay its fade in and out.
-- `prefers-reduced-motion`: no frames are loaded. Home shows `finished.png`; Process shows the first line frame and the stages as a list.
+- `components/process/ProcessViewer.tsx`: full-screen dialog that plays 6 frames per scene with cross-fades and a slow zoom, then moves to the next scene and stops after the last. It has a 13-step stepper, play/pause, arrows, swipe, keyboard (Esc, arrows, Home/End, Space) and a focus trap. With `prefers-reduced-motion` it does not autoplay.
+- `components/process/ProcessViewerProvider.tsx`: loads the viewer on demand (`next/dynamic`, no SSR) and handles the `#process` hash. `ProcessTrigger.tsx` has `ProcessLink` and `ProcessButton`, which call `useProcessViewer().open(scene?)`.
+- No process frames are requested until the viewer opens. The tile thumbnails are small (560px).
+- The viewer panels use the theme tokens, so it works in both dark and light themes.
 
-### Tuning the process captions
+### Changing scenes or frames
 
-Edit `lib/process-steps.ts`. Each step has a `start` and `end` between 0 and 1, the fraction of the pinned scroll in the home page hero.
+- Scene titles and captions: `lib/process-scenes.ts`.
+- Frames: `public/process-v1/{desktop,mobile}/sNN-I.webp` (NN = scene 01..13, I = frame 1..6; desktop 1920x1080, mobile 960x540) and `thumb/sNN.webp`. Counts and the URL pattern come from `public/frames-manifest.json` through `lib/frames.ts`.
+- When frames change, copy them to a new folder (`process-v2`), update the manifest and the cache rule in `next.config.ts`, so browsers do not show stale cached frames.
+- The original video frames are kept locally in `source-frames/` (git-ignored, not deployed).
 
-1. Run `npm run dev` and open **`/?debug`**. A readout in the top-left shows the live `progress` value and frame number.
-2. Scroll until a machine comes into view and note the progress value. Set that step's `start` there, and its `end` where the next machine takes over.
-3. Ranges should not overlap. Steps with a `step` number also appear in the bottom stepper, and clicking a step scrolls to 30% into its range.
+## Themes (dark / light)
 
-The overall speed is the `scrollLength` prop (600vh for the line hero; the hidden PCB hero uses 220vh). A larger value scrubs more slowly.
+The site has a dark theme (default) and a light theme, switched with the sun/moon button in the header. The choice is saved in the visitor's browser and applied before first paint (script in `app/layout.tsx`).
 
-### Home hero
-
-The home hero is the SMT line flythrough with the process captions; the company intro replaces the first caption. The PCB assembly sequence is still in the code: set `HOME_HERO = "pcb"` in `app/page.tsx` to switch back. The old `/process` URL redirects to `/#process`.
+- **Colours** are CSS variables in `app/globals.css` (`:root` = dark, `[data-theme="light"]` = light). All components use the tokens (`bg-bg`, `text-ink`, `border-hairline`, `bg-surface`, `text-accent`…), so a colour change is made in one place. The palette comes from the logo: azure `#0190f8` and teal `#02b8ac`.
+- **Dark islands:** wrap content in `data-theme="dark"` to keep it dark inside the light theme. The service photo cards and the process viewer's caption card use this.
+- **Theme-specific images:** use `<ThemedImage src="…" srcLight="…" />`. Until the client supplies light/dark versions, leave `srcLight` out and the same image is used in both themes. The logo already has both versions (`siteConfig.logo.src` / `srcLight`).
+- To default to the visitor's system theme instead of dark, change the init script in `app/layout.tsx`.
 
 ## Environment variables
 
@@ -108,7 +108,7 @@ If `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing, the form shows a friendly 
 4. Deploy. Then add your domain under **Settings → Domains**, and set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
 5. In Resend, verify the sending domain (DNS records) and set `CONTACT_FROM_EMAIL` to an address on it.
 
-Frames are served with a 30-day cache header (`next.config.ts`). Frame folders are versioned (`/frames-v3/`). Whenever frame files change, copy them to a new folder (`/frames-v4/`), update the manifest `pattern`s and the `/frames-v3/:path*` header rule in `next.config.ts`, so no visitor (or dev browser) keeps showing stale cached frames.
+Frames are served with a 30-day cache header (`next.config.ts`). Frame folders are versioned (`/process-v1/`); see *Changing scenes or frames* above.
 
 ## Deploying to GitHub Pages
 
@@ -126,10 +126,10 @@ How it works:
 - **No server on GitHub Pages:** the `/api/contact` route is left out of this build (it is moved aside during the build and restored afterwards). Set `NEXT_PUBLIC_CONTACT_ENDPOINT` to a form service URL (e.g. Formspree `https://formspree.io/f/xxxxxxx`) before deploying, or the form shows its error message with the WhatsApp link. File attachments need a paid plan on most form services.
 - Headers (long frame caching) and the `/process` redirect only apply on Vercel/Node hosting.
 - Custom domain: `PAGES_BASE_PATH= PAGES_CNAME=www.yourdomain.in NEXT_PUBLIC_SITE_URL=https://www.yourdomain.in npm run deploy`.
-- The export is about 80 MB, mostly frames (well within GitHub Pages' 1 GB limit).
+- The export is mostly process frames (well within GitHub Pages' 1 GB limit).
 
 ## Assets notes
 
-- The page background `#020914` is sampled from the border of PCB frame 1, so the sequences have no visible edges. It is also stored in the manifest as `background`.
-- Frames: the site serves WebP made from the cleaned master JPGs in `frames-master/frames-v2/` (not deployed; kept as the full-quality fallback). Desktop is source resolution at q92 (PCB 23.7 MB, line 25.9 MB), mobile is 960px at q88 (7.1 MB / 13.6 MB); the line uses every other frame (360). Frames load nearby-first, then coarse-to-fine across the whole sequence so fast scrolling never stalls.
-- The frames are used as exported, including the small sparkle mark in the bottom-right corner. Full-size originals are in `source-frames/` (local only).
+- The page background `#020914` is stored in the manifest as `background`.
+- Process frames are WebP made from the supplied video frames (13 scenes x 6 frames: desktop 1920x1080 about 8.6 MB total, mobile 960x540 about 3.3 MB). The video's corner watermark was painted out.
+- Hero images: `public/images/hero-line-dark.webp` and `hero-line-light.webp`; service card stills: `card-assembly.webp`, `card-sourcing.webp`.

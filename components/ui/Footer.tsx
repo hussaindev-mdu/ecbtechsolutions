@@ -1,13 +1,14 @@
 import Link from "next/link";
-import Image from "next/image";
-import { asset } from "@/lib/base-path";
+import { ProcessLink } from "@/components/process/ProcessTrigger";
+import { ThemedImage } from "./ThemedImage";
 import { fullAddress, publicEmail, siteConfig, whatsappHref } from "@/lib/site-config";
 import { CertificationStrip } from "@/components/home/Certifications";
 import { CircuitPattern } from "./CircuitPattern";
 
 const companyLinks = [
   { label: "Home", href: "/" },
-  { label: "Our SMT process", href: "/#process" },
+  { label: "About us", href: "/about" },
+  { label: "Our SMT process", href: "/#process", process: true },
   { label: "Certifications", href: "/#certifications" },
   { label: "Contact & quote", href: "/contact" },
 ];
@@ -20,12 +21,12 @@ export function Footer() {
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
           {siteConfig.logo ? (
-            <Image
-              src={asset(siteConfig.logo.src)}
+            <ThemedImage
+              src={siteConfig.logo.src}
+              srcLight={siteConfig.logo.srcLight}
               alt={siteConfig.name}
               width={siteConfig.logo.width}
               height={siteConfig.logo.height}
-              unoptimized
               className="h-14 w-auto"
             />
           ) : (
@@ -37,19 +38,19 @@ export function Footer() {
           <address className="mt-6 space-y-1.5 text-sm not-italic leading-relaxed">
             <p>{fullAddress}</p>
             <p>
-              <a href={`tel:${siteConfig.phone.tel}`} className="hover:text-white">
+              <a href={`tel:${siteConfig.phone.tel}`} className="hover:text-ink">
                 {siteConfig.phone.display}
               </a>
             </p>
             {publicEmail && (
               <p>
-                <a href={`mailto:${publicEmail}`} className="hover:text-white">
+                <a href={`mailto:${publicEmail}`} className="hover:text-ink">
                   {publicEmail}
                 </a>
               </p>
             )}
             <p>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
                 WhatsApp
               </a>
             </p>
@@ -61,7 +62,7 @@ export function Footer() {
           <ul className="mt-5 space-y-3 text-sm">
             {siteConfig.businesses.map((b) => (
               <li key={b.href}>
-                <Link href={b.href} className="transition-colors hover:text-white">
+                <Link href={b.href} className="transition-colors hover:text-ink">
                   {b.name}
                 </Link>
               </li>
@@ -74,9 +75,13 @@ export function Footer() {
           <ul className="mt-5 space-y-3 text-sm">
             {companyLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors hover:text-white">
-                  {l.label}
-                </Link>
+                {"process" in l && l.process ? (
+                  <ProcessLink className="transition-colors hover:text-ink">{l.label}</ProcessLink>
+                ) : (
+                  <Link href={l.href} className="transition-colors hover:text-ink">
+                    {l.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -84,7 +89,7 @@ export function Footer() {
             <ul className="mt-8 flex gap-5 text-sm">
               {socials.map(([name, url]) => (
                 <li key={name}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-white">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-ink">
                     {name}
                   </a>
                 </li>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 
 /** PLACEHOLDER: edit this list to match the industries you actually serve. */
@@ -25,16 +26,28 @@ export function Industries() {
           </h2>
         </Reveal>
         <Reveal className="md:col-span-8" delay={0.08}>
-          <ul className="flex flex-wrap gap-2.5">
-            {industries.map((name) => (
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {industries.map((name, i) => (
               <li
                 key={name}
-                className="group flex items-center gap-2.5 rounded-full border border-hairline-strong bg-surface/50 px-5 py-2.5 text-sm text-ink transition-[border-color,background-color] duration-300 hover:border-accent hover:bg-surface"
+                className="spot group relative overflow-hidden rounded-xl border border-hairline bg-surface/60 p-5 transition-[border-color,transform] duration-500 ease-precise hover:-translate-y-0.5 hover:border-hairline-strong"
               >
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-teal transition-transform duration-300 group-hover:scale-150" />
-                {name}
+                <span className="text-brand-gradient font-mono text-xs">{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-6 text-[0.9375rem] font-medium text-ink">{name}</p>
               </li>
             ))}
+            <li className="col-span-2 sm:col-span-1">
+              <Link
+                href="/contact"
+                className="spot group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-dashed border-hairline-strong p-5 transition-colors duration-500 hover:border-accent"
+              >
+                <span className="label text-accent">Something else?</span>
+                <span className="mt-6 flex items-center justify-between text-[0.9375rem] font-medium text-ink">
+                  Tell us about your product
+                  <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </span>
+              </Link>
+            </li>
           </ul>
         </Reveal>
       </div>
