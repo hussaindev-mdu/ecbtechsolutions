@@ -25,9 +25,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      # Static export to ./out, served from /<repo name> (read from the git remote).
+      # Static export to ./out for the custom domain aiemsindia.com (served from the domain root,
+      # so no /<repo> base path). Writes out/CNAME so GitHub Pages keeps the domain.
       - run: npm run build:pages
         env:
+          PAGES_CNAME: aiemsindia.com
           # Optional: set under Settings → Secrets and variables → Actions → Variables
           NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v3

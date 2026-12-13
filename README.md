@@ -112,7 +112,7 @@ Frames are served with a 30-day cache header (`next.config.ts`). Frame folders a
 
 ## Deploying to GitHub Pages
 
-The site can also be published as a static site to `https://hussaindev-mdu.github.io/ecbtechsolutions/`.
+The site is published as a static site to the custom domain **https://aiemsindia.com** by the GitHub Actions workflow (`.github/workflows/deploy.yml`, which sets `PAGES_CNAME=aiemsindia.com`). With a custom domain the site is served from the domain root, so no base path is used. Without `PAGES_CNAME`, the build falls back to `https://hussaindev-mdu.github.io/ecbtechsolutions/`.
 
 ```bash
 npm run deploy        # builds the static export to ./out and pushes it to the gh-pages branch

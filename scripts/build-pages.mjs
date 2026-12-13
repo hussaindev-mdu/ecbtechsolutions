@@ -28,9 +28,11 @@ function repoOwner() {
 }
 
 const repo = repoName();
-const basePath = process.env.PAGES_BASE_PATH ?? (repo ? `/${repo}` : "");
+// A custom domain (PAGES_CNAME) serves the site from the domain root, so it needs no base path.
+const cname = process.env.PAGES_CNAME;
+const basePath = process.env.PAGES_BASE_PATH ?? (cname ? "" : repo ? `/${repo}` : "");
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? (repoOwner() ? `https://${repoOwner()}.github.io${basePath}` : undefined);
+  process.env.NEXT_PUBLIC_SITE_URL ?? (cname ? `https://${cname}` : null) ?? (repoOwner() ? `https://${repoOwner()}.github.io${basePath}` : undefined);
 
 const API = "app/api";
 const API_OFF = ".api-disabled-for-pages";
@@ -60,7 +62,7 @@ if (status === 0) {
   writeFileSync("out/.nojekyll", "");
   // Serve the custom 404 for unknown paths.
   if (existsSync("out/404/index.html")) copyFileSync("out/404/index.html", "out/404.html");
-  if (process.env.PAGES_CNAME) writeFileSync("out/CNAME", process.env.PAGES_CNAME + "\n");
+  if (cname) writeFileSync("out/CNAME", cname + "\n");
   console.log(`\nStatic site ready in ./out (site URL: ${siteUrl ?? "unset"})`);
 }
 process.exit(status);
