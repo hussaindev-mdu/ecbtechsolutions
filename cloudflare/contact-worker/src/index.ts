@@ -1,6 +1,6 @@
 /**
  * Contact form Worker: receives the website's enquiry form (multipart, with an optional file) and emails it
- * to hello@aiemsindia.com through Cloudflare Email Service, with the customer's address as Reply-To.
+ * to hello@aiemsindia.com through the Resend API, with the customer's address as Reply-To.
  *
  * Validation reuses the website's own rules (lib/contact-schema.ts), so the form and the Worker always agree.
  * Responses match what components/contact/ContactForm.tsx expects: { ok } or { error, fieldErrors } as JSON.
@@ -15,18 +15,9 @@ import {
 import { siteConfig } from "../../../lib/site-config";
 
 interface Env {
-  EMAIL: {
-    send(message: {
-      to: string | string[];
-      from: string | { email: string; name?: string };
-      replyTo?: string | { email: string; name?: string };
-      subject: string;
-      html?: string;
-      text?: string;
-      attachments?: { content: ArrayBuffer; filename: string; type: string; disposition: "attachment" }[];
-    }): Promise<{ messageId: string }>;
-  };
   UPLOADS: R2Bucket;
+  /** Worker secret:  npx wrangler secret put RESEND_API_KEY */
+  RESEND_API_KEY: string;
   PUBLIC_URL: string;
   CONTACT_TO_EMAIL: string;
   CONTACT_FROM_EMAIL: string;
@@ -34,18 +25,27 @@ interface Env {
   ALLOWED_ORIGINS: string;
 }
 
-/** Email Service allows 5 MiB per message; attachments grow ~1.37x when encoded, so attach up to 3 MB. */
+/** Attach up to 3 MB (Base64 grows ~1.37x); larger files are stored in R2 and linked instead. */
 const MAX_ATTACH_BYTES = 3 * 1024 * 1024;
 const TEXT_FIELDS = ["name", "company", "phone", "email", "enquiry", "quantity", "message", "website"] as const;
-const MIME: Record<string, string> = {
-  pdf: "application/pdf",
-  zip: "application/zip",
-  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  xls: "application/vnd.ms-excel",
-};
 
 function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
+/** Base64-encode bytes without blowing the call stack on large files. */
+function toBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+
+/** "Name <email>" with characters that would break the header stripped from the name. */
+function mailbox(email: string, name?: string) {
+  return name ? `${name.replace(/[<>"\r\n]/g, "")} <${email}>` : email;
 }
 
 function corsHeaders(req: Request, env: Env): Record<string, string> {
@@ -162,28 +162,26 @@ export default {
     const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}${link ? `\nDownload: ${link}` : ""}\n\nMessage:\n${message}`;
 
     try {
-      const ext = file?.name.split(".").pop()?.toLowerCase() ?? "";
-      await env.EMAIL.send({
-        to: env.CONTACT_TO_EMAIL.split(",").map((s) => s.trim()),
-        from: { email: env.CONTACT_FROM_EMAIL, name: env.CONTACT_FROM_NAME },
-        replyTo: { email: d.email, name: d.name },
-        subject: `Website enquiry: ${d.enquiry} from ${d.name}${d.company ? ` (${d.company})` : ""}`,
-        html,
-        text,
-        attachments: file && !link
-          ? [
-              {
-                content: await file.arrayBuffer(),
-                filename: file.name,
-                type: MIME[ext] ?? "application/octet-stream",
-                disposition: "attachment",
-              },
-            ]
-          : undefined,
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: mailbox(env.CONTACT_FROM_EMAIL, env.CONTACT_FROM_NAME),
+          to: env.CONTACT_TO_EMAIL.split(",").map((s) => s.trim()),
+          reply_to: mailbox(d.email, d.name),
+          subject: `Website enquiry: ${d.enquiry} from ${d.name}${d.company ? ` (${d.company})` : ""}`,
+          html,
+          text,
+          attachments:
+            file && !link ? [{ filename: file.name, content: toBase64(await file.arrayBuffer()) }] : undefined,
+        }),
       });
+      if (!res.ok) {
+        console.error("[contact] resend failed", res.status, await res.text());
+        return json({ error: "We couldn't send your enquiry just now. Please try again, or call or WhatsApp us." }, 502);
+      }
     } catch (e) {
-      const err = e as { code?: string; message?: string };
-      console.error("[contact] send failed", err.code, err.message);
+      console.error("[contact] send failed", e instanceof Error ? e.message : e);
       return json({ error: "We couldn't send your enquiry just now. Please try again, or call or WhatsApp us." }, 502);
     }
 
