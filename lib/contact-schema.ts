@@ -35,7 +35,7 @@ export const contactSchema = z.object({
 
 export type ContactFields = z.infer<typeof contactSchema>;
 
-export const ALLOWED_EXTENSIONS = ["pdf", "zip", "xlsx", "csv"] as const;
+export const ALLOWED_EXTENSIONS = ["pdf", "zip", "xls", "xlsx"] as const;
 export const MAX_UPLOAD_BYTES = siteConfig.uploadMaxMB * 1024 * 1024;
 
 /** Returns an error message, or null when the attachment is acceptable. */
@@ -43,7 +43,7 @@ export function validateAttachment(file: { name: string; size: number } | null |
   if (!file || file.size === 0) return null;
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
   if (!(ALLOWED_EXTENSIONS as readonly string[]).includes(ext)) {
-    return "Attach a PDF, ZIP, XLSX or CSV file";
+    return "Attach a PDF, ZIP, XLS or XLSX file";
   }
   if (file.size > MAX_UPLOAD_BYTES) return `File must be ${siteConfig.uploadMaxMB} MB or smaller`;
   return null;

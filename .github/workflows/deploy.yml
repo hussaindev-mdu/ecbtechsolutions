@@ -31,7 +31,7 @@ jobs:
         env:
           PAGES_CNAME: aiemsindia.com
           # Optional: set under Settings → Secrets and variables → Actions → Variables
-          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT || 'https://api.aiemsindia.com/contact' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

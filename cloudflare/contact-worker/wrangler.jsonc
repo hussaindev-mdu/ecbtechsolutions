@@ -1,0 +1,33 @@
+{
+  // Contact form → email Worker for aiemsindia.com.
+  // Deploy from this folder:  npx wrangler deploy
+  "name": "aiemsindia-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Served at https://api.aiemsindia.com (Wrangler creates the DNS record and certificate).
+  "routes": [{ "pattern": "api.aiemsindia.com", "custom_domain": true }],
+
+  // Cloudflare Email Service. aiemsindia.com must be onboarded for sending in the dashboard
+  // (Email → Email Service), which adds the SPF/DKIM records.
+  "send_email": [{ "name": "EMAIL" }],
+
+  // Files over 3 MB are stored here and linked from the email (Email Service allows 5 MiB per message).
+  // Create once:  npx wrangler r2 bucket create aiemsindia-uploads
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "aiemsindia-uploads" }],
+
+  "vars": {
+    // Where enquiries are delivered (comma-separate several).
+    "CONTACT_TO_EMAIL": "hello@aiemsindia.com",
+    // Sender. Must be on the onboarded domain.
+    "CONTACT_FROM_EMAIL": "website@aiemsindia.com",
+    "CONTACT_FROM_NAME": "AI EMS India website",
+    // Public address of this Worker, used to build download links for large files.
+    "PUBLIC_URL": "https://api.aiemsindia.com",
+    // Sites allowed to post the form (CORS).
+    "ALLOWED_ORIGINS": "https://aiemsindia.com,https://www.aiemsindia.com,http://localhost:3000"
+  },
+
+  "observability": { "enabled": true }
+}

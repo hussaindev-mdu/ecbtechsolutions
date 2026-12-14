@@ -27,8 +27,8 @@ export const siteConfig = {
     /** Name shown in the WhatsApp greeting ("Hi, I'm …"). Leave empty for "Hi there!". */
     agentName: "",
   },
-  /** PLACEHOLDER: public email shown on the site (form submissions go to CONTACT_TO_EMAIL). */
-  email: "info@example.com",
+  /** Public email shown on the site. Form submissions are emailed here by the Cloudflare Worker (cloudflare/contact-worker). */
+  email: "hello@aiemsindia.com",
 
   /** PLACEHOLDER: full street address. */
   address: {
@@ -131,7 +131,8 @@ export const siteConfig = {
   },
 
   /** Max upload size for Gerber/BOM attachments (see README: Vercel request body limit). */
-  uploadMaxMB: 10,
+  /** Largest attachment accepted (client requirement). The Worker attaches files up to 3 MB and links larger ones. */
+  uploadMaxMB: 15,
 } as const;
 
 export const whatsappHref = `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(

@@ -95,7 +95,7 @@ If `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing, the form shows a friendly 
 
 - Validated on the client (react-hook-form + zod) and again in `/api/contact` with the same schema.
 - Phone must be an Indian mobile number: optional `+91`, `91` or `0`, then 10 digits starting 6–9.
-- Optional attachment: PDF, ZIP, XLSX or CSV, up to 10 MB. It is sent as an email attachment.
+- Optional attachment: PDF, ZIP, XLS or XLSX, up to 15 MB. Up to 3 MB it is attached to the email; larger files are stored in Cloudflare R2 and the email contains a download link (see `cloudflare/contact-worker`).
 - Spam protection: a hidden honeypot field, plus in-memory rate limiting of 5 submissions per IP per 10 minutes. The limiter runs per server instance. For a strict global limit, swap `lib/rate-limit.ts` for Upstash Redis (`@upstash/ratelimit`).
 
 > **Upload size on Vercel:** Vercel Functions accept request bodies up to **4.5 MB**, so on Vercel a file between 4.5 and 10 MB will be rejected with a 413. The form keeps everything the user typed and suggests WhatsApp or email instead. To accept the full 10 MB, upload files straight from the browser to Vercel Blob (client uploads) and email a link, or self-host where the body limit is higher.
