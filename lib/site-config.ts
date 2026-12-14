@@ -39,6 +39,8 @@ export const siteConfig = {
     country: "IN",
     countryName: "India",
   },
+  /** Cities we serve, shown in the footer. Coimbatore is the head office. */
+  locations: ["Kochi", "Coimbatore", "Bangalore", "Chennai", "Mumbai"],
   /** PLACEHOLDER: exact coordinates of the facility (currently central Coimbatore). */
   geo: { lat: 11.0168, lng: 76.9558 },
 

@@ -101,6 +101,19 @@ export function Footer() {
 
       <div className="border-t border-hairline">
         <div className="container-x flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:gap-8">
+          <p className="label text-muted">Locations</p>
+          <ul aria-label="Locations" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink">
+            {siteConfig.locations.map((city) => (
+              <li key={city} className="flex items-center gap-2">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-teal" />
+                {city}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-hairline">
+        <div className="container-x flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:gap-8">
           <p className="label text-muted">Certified</p>
           <CertificationStrip />
         </div>
