@@ -67,6 +67,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/services" className="transition-colors hover:text-ink">
+                All services
+              </Link>
+            </li>
           </ul>
         </nav>
 

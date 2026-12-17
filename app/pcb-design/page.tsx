@@ -7,11 +7,12 @@ import { FeatureCards } from "@/components/ui/Sections";
 import { designServices } from "@/lib/content/pcb-design";
 
 export const metadata: Metadata = {
-  title: "PCB Design Services in Coimbatore | EMS Solutions India",
+  title: "PCB Design Services in Coimbatore",
   description:
-    "PCB design in Coimbatore: schematic design, PCB layout and DFM review, with component sourcing and SMT assembly on our own line. Tell us about your project.",
+    "Schematic design, PCB layout and DFM review in Coimbatore, with component sourcing and SMT assembly on our own line.",
   alternates: { canonical: "/pcb-design" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "PCB Design Services | EMS Solutions India",
     description: "Schematic, layout and DFM review, from design to assembled boards.",
     url: "/pcb-design",

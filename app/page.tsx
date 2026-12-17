@@ -14,11 +14,12 @@ import { TraceDivider } from "@/components/ui/TraceDivider";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "EMS Solutions India | PCB Assembly, Electronic Components & ESD Products in Coimbatore",
+  title: "PCB Assembly & Electronics Manufacturing in Coimbatore",
   description:
-    "PCB assembly in Coimbatore with in-house SMT assembly, from prototypes to production. Electronic components wholesale and ESD products in Coimbatore, all from one partner.",
+    "PCB assembly, component sourcing and ESD products in Coimbatore. Prototype to volume, no minimum order, quotes within 24 hours.",
   alternates: { canonical: "/" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "EMS Solutions India | PCB Assembly, Components & ESD Products, Coimbatore",
     description:
       "SMT PCB assembly, electronic components wholesale and ESD products from one partner in Coimbatore, Tamil Nadu.",

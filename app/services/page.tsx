@@ -4,11 +4,12 @@ import { Services } from "@/components/home/Services";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Services | PCB Design, Fabrication, Assembly & Component Sourcing | EMS Solutions India",
+  title: "PCB & Electronics Services in Coimbatore",
   description:
-    "PCB design, PCB fabrication, PCB assembly, electronic component sourcing, ESD products and industrial consumables from one team in Coimbatore. No MOQ, quotations within 24 hours.",
+    "PCB design, fabrication, assembly, 3D printing, component sourcing, ESD products and soldering consumables in Coimbatore.",
   alternates: { canonical: "/services" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "Services | EMS Solutions India",
     description: "Design, fabrication, assembly, sourcing and ESD products from one team in Coimbatore.",
     url: "/services",

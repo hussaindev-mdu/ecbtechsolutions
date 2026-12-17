@@ -7,11 +7,12 @@ import { asset } from "@/lib/base-path";
 import { boardTypes, fabOptions, fabProcess } from "@/lib/content/pcb-fabrication";
 
 export const metadata: Metadata = {
-  title: "PCB Fabrication in Coimbatore | Bare Board Manufacturing | EMS Solutions India",
+  title: "PCB Fabrication in Coimbatore | Bare Boards",
   description:
-    "PCB fabrication from Coimbatore: single-sided, double-sided, multilayer and metal-core boards made to your Gerbers, with the option of SMT assembly on our own line. Send your Gerber files for a quote.",
+    "Single, double-sided, multilayer and metal-core PCBs made to your Gerbers. Optional SMT assembly. Request a quote.",
   alternates: { canonical: "/pcb-fabrication" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "PCB Fabrication | EMS Solutions India",
     description: "Bare boards made to your Gerbers, from prototype to production, with assembly on our SMT line.",
     url: "/pcb-fabrication",

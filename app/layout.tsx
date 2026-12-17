@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/ui/Footer";
 import { FloatingUiProvider } from "@/components/ui/FloatingUi";
+import { ServiceJsonLd } from "@/components/ui/ServiceJsonLd";
 import { Nav } from "@/components/ui/Nav";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { SpotlightEffect } from "@/components/ui/SpotlightEffect";
@@ -103,6 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </ProcessViewerProvider>
         </FloatingUiProvider>
         <LocalBusinessJsonLd />
+        <ServiceJsonLd />
       </body>
     </html>
   );

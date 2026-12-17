@@ -9,11 +9,12 @@ import { WhyUs } from "@/components/home/WhyUs";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "About EMS Solutions India | PCB Design, Assembly & Component Sourcing in Coimbatore",
+  title: "About EMS Solutions India, Coimbatore",
   description:
-    "EMS Solutions India is an electronics manufacturing services company in Coimbatore: PCB design, fabrication, assembly, component sourcing, ESD products and consumables. No MOQ, quotations within 24 hours, certified quality.",
+    "Coimbatore electronics manufacturer: PCB design, fabrication, assembly, component sourcing and ESD supplies.",
   alternates: { canonical: "/about" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "About EMS Solutions India",
     description: "One electronics partner in Coimbatore, serving customers across South and West India.",
     url: "/about",

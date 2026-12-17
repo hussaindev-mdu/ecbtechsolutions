@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { ContactSection } from "@/components/contact/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Contact & Quote | EMS Solutions India, Coimbatore",
+  title: "Request a PCB Assembly Quote | Coimbatore",
   description:
-    "Request a quote for PCB assembly, electronic components or ESD products in Coimbatore. Upload your Gerber files or BOM, call +91 98945 79904 or message us on WhatsApp.",
+    "Upload your Gerber files or BOM for a quote, or reach us on +91 98945 79904 or WhatsApp.",
   alternates: { canonical: "/contact" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "Contact & Quote | EMS Solutions India, Coimbatore",
     url: "/contact",
   },

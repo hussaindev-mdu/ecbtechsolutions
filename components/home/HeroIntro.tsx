@@ -34,7 +34,7 @@ export function Intro({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
         <H className="max-w-[17ch] text-[2.25rem] leading-[1.02] font-medium tracking-[-0.03em] md:max-w-none md:text-[clamp(2.75rem,4vw,4.25rem)]">
-          End to End electronics <span className="text-brand-gradient">EMS solutions</span>
+          PCB assembly and electronics manufacturing <span className="text-brand-gradient">in Coimbatore</span>
         </H>
         <p className="mt-4 max-w-xl text-base leading-relaxed md:mt-5 md:text-lg">
           SMT assembly, component procurement and ESD solutions under one roof.

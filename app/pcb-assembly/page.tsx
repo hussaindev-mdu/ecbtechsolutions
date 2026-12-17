@@ -18,11 +18,12 @@ import {
 } from "@/lib/content/pcb-assembly";
 
 export const metadata: Metadata = {
-  title: "PCB Assembly in Coimbatore | SMT & Through-Hole | EMS Solutions India",
+  title: "PCB Assembly in Coimbatore | SMT & Through-Hole",
   description:
-    "PCB assembly in Coimbatore: SMT, through-hole and mixed-technology assembly from prototype to mass production. No MOQ, component sourcing, SPI and AOI inspection, quotes within 24 hours.",
+    "SMT, through-hole and mixed PCB assembly in Coimbatore, prototype to volume. SPI and AOI inspection. No minimum order.",
   alternates: { canonical: "/pcb-assembly" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "PCB Assembly in Coimbatore | EMS Solutions India",
     description: "SMT PCB assembly from prototype to mass production. No MOQ, quotes within 24 hours.",
     url: "/pcb-assembly",

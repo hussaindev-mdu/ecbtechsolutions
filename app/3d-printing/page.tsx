@@ -7,11 +7,12 @@ import { asset } from "@/lib/base-path";
 import { printFaq, printFeatures, printMaterials, printProcess, printServices } from "@/lib/content/3d-printing";
 
 export const metadata: Metadata = {
-  title: "3D Printing in Coimbatore | Custom PCB Enclosures & Prototypes | EMS Solutions India",
+  title: "3D Printing in Coimbatore | PCB Enclosures",
   description:
-    "3D printing in Coimbatore: custom PCB enclosures, rapid prototypes, jigs and fixtures in PLA, PETG, ABS, ASA and TPU. Multi-colour printing, no minimum order, quotes within 24 hours.",
+    "Custom PCB enclosures, prototypes, jigs and fixtures in PLA, PETG, ABS, ASA and TPU. No minimum order.",
   alternates: { canonical: "/3d-printing" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "3D Printing | EMS Solutions India",
     description: "Custom PCB enclosures, prototypes and fixtures. No minimum order.",
     url: "/3d-printing",

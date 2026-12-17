@@ -4,11 +4,12 @@ import { ConsumableProducts } from "@/components/products/ConsumableProducts";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Industrial Consumables in Coimbatore | Solder Wire & Solder Paste | EMS Solutions India",
+  title: "Solder Wire & Solder Paste in Coimbatore",
   description:
-    "Industrial consumables in Coimbatore: solder wire and no-clean solder paste in lead-free (Sn99.3/Cu0.7, RoHS compliant) and leaded (Sn63/Pb37) alloys, for hand soldering, rework and SMT assembly. Request a quote.",
+    "Lead-free (Sn99.3/Cu0.7) and leaded (Sn63/Pb37) solder wire and no-clean solder paste for rework and SMT.",
   alternates: { canonical: "/industrial-consumables" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "Industrial Consumables | EMS Solutions India",
     description: "Solder wire and solder paste in RoHS-compliant and leaded alloys.",
     url: "/industrial-consumables",

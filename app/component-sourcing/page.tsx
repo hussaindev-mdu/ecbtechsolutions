@@ -21,11 +21,12 @@ import {
 import { asset } from "@/lib/base-path";
 
 export const metadata: Metadata = {
-  title: "Electronic Component Sourcing in Coimbatore | EMS Solutions India",
+  title: "Electronic Component Sourcing in Coimbatore",
   description:
-    "Electronic component sourcing and wholesale in Coimbatore: active and passive components sourced to your BOM by manufacturer part number. BOM quotes within 24 hours, no MOQ. Sourcing only or turnkey with PCB assembly.",
+    "Active, passive and electromechanical parts sourced to your BOM part numbers, including hard-to-find items.",
   alternates: { canonical: "/component-sourcing" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "Electronic Component Sourcing | EMS Solutions India",
     description: "Active and passive components sourced against your BOM. Quotes within 24 hours, no MOQ.",
     url: "/component-sourcing",

@@ -1,0 +1,15 @@
+# EMS Solutions India
+
+> PCB design, fabrication and assembly, component sourcing and ESD products in Coimbatore, Tamil Nadu, India.
+
+## Services
+- [PCB Design](https://aiemsindia.com/pcb-design/)
+- [PCB Fabrication](https://aiemsindia.com/pcb-fabrication/)
+- [PCB Assembly](https://aiemsindia.com/pcb-assembly/)
+- [3D Printing](https://aiemsindia.com/3d-printing/)
+- [Component Sourcing](https://aiemsindia.com/component-sourcing/)
+- [ESD Products](https://aiemsindia.com/esd-products/)
+- [Industrial Consumables](https://aiemsindia.com/industrial-consumables/)
+
+## Contact
+- [Contact and quote](https://aiemsindia.com/contact/)

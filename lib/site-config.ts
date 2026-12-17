@@ -32,10 +32,10 @@ export const siteConfig = {
 
   /** PLACEHOLDER: full street address. */
   address: {
-    street: "[Street address]",
+    street: "2/109, MGR Street, Viswanathan Colony, Kalampalayam",
     locality: "Coimbatore",
     region: "Tamil Nadu",
-    postalCode: "[641XXX]",
+    postalCode: "641010",
     country: "IN",
     countryName: "India",
   },

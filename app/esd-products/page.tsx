@@ -5,11 +5,12 @@ import { EsdSection } from "@/components/products/EsdSection";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "ESD Products in Coimbatore | Mats, Wrist Straps, Bags | EMS Solutions India",
+  title: "ESD Products in Coimbatore | Mats & Wrist Straps",
   description:
-    "ESD products in Coimbatore: ESD mats, wrist straps and grounding, bins and trays, shielding bags, ionizers, ESD footwear, garments and tools for production floors and labs.",
+    "ESD mats, wrist straps, bins, shielding bags, ionizers, footwear and garments for protected work areas.",
   alternates: { canonical: "/esd-products" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     title: "ESD Products in Coimbatore | EMS Solutions India",
     description: "Static control products for production floors, labs and stores.",
     url: "/esd-products",
